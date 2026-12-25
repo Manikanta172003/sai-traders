@@ -58,9 +58,11 @@ PHONE                          DESKTOP
 
 **Version 3 (25 December 2026), after the owner used version 2:** bags left for every item, orders saved with a number, a "did you buy it?" question after one hour, a type the owner can write in, and automatic Telugu in every owner box. On the shop page, the three photos of "What is raw rice?" became two sections: "Raw rice" in very large letters with a bag standing in front, and "From the field to your home", a drawn bullock cart journey through the field, drying yard, mill, shop and home. Both use only movement that phones draw smoothly, so the page does not lag.
 
+**Version 4 (25 December 2026), after the owner looked at it on the phone:** the shop name now leads. The opening is a kumkuma panel with a zigzag edge, like the printed top of a rice bag, with the new logo, one line and one button; the photo sits below it with nothing written on it, and no phone number. New logo: a tied rice sack whose two gaps are rice grains, so the sack reads as an S for Sai, and the dot of the "i" is a grain. The rice pour is drawn grain by grain from photos of real rice, sharp on every screen, because the film looked blurred and like poha on a phone. All play and pause buttons are gone; one text link in the footer stops the moving pictures for people who need that.
+
 ## 3. Words
 
-- **Hero:** "Good raw rice at a fair Kadapa price" / "మంచి పచ్చి బియ్యం, కడప ధరకే"
+- **Hero:** "A meal is only as good as its rice" / "అన్నం బాగుండాలంటే, బియ్యం బాగుండాలి"
 - **Sub:** "26 kg bags of HMT, Nellore, Sona Masoori and more. Choose here, confirm on WhatsApp, and we send it to your door."
 - **Button (top and bottom):** "See rice and prices"
 - **Benefits (only what the shop has told us):** 30+ years in the market; bad or damaged bags replaced with photos; no minimum order; delivery to any place by courier.
