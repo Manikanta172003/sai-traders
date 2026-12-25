@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6B817">
+<title>Owner page | Sai Traders</title>
+<link rel="icon" href="/assets/brand/favicon.png" type="image/png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+<main class="login" id="login-view" hidden>
+  <form class="login-card" id="login-form" novalidate>
+    <span class="logo"><img src="/assets/brand/mark.svg" alt="" width="64" height="64"><span><b>Sai Traders</b><i lang="te">సాయి ట్రేడర్స్</i></span></span>
+    <h1 class="t-h3">Owner login</h1>
+    <label>Email<input type="email" name="email" autocomplete="username"></label>
+    <label>Password<input type="password" name="password" id="pw" autocomplete="current-password"></label>
+    <label class="check"><input type="checkbox" id="show-pw">Show password</label>
+    <p class="error" id="login-error" role="alert"></p>
+    <button class="btn btn-main" type="submit">Log in</button>
+    <a class="link" href="/">Back to the shop</a>
+  </form>
+</main>
+
+<div id="app-view" hidden>
+  <header class="top">
+    <span class="logo"><img src="/assets/brand/mark.svg" alt="" width="40" height="40"><span><b>Sai Traders</b><i id="who"></i></span></span>
+    <a class="btn btn-line sm" href="/" target="_blank" rel="noopener">View shop</a>
+    <button class="btn btn-line sm" id="logout" type="button">Log out</button>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" type="button" id="t-orders" aria-controls="p-orders" aria-selected="false">Orders<span class="count" id="waiting-n" hidden></span></button>
+    <button role="tab" type="button" id="t-items" aria-controls="p-items" aria-selected="true">Items and prices</button>
+    <button role="tab" type="button" id="t-shop" aria-controls="p-shop" aria-selected="false">Shop details</button>
+    <button role="tab" type="button" id="t-gallery" aria-controls="p-gallery" aria-selected="false">Gallery</button>
+    <button role="tab" type="button" id="t-videos" aria-controls="p-videos" aria-selected="false">Videos</button>
+    <button role="tab" type="button" id="t-reviews" aria-controls="p-reviews" aria-selected="false">Reviews<span class="count" id="pending-n" hidden></span></button>
+  </nav>
+
+  <main class="panel">
+    <section role="tabpanel" id="p-orders" aria-labelledby="t-orders" hidden>
+      <div class="head"><div><h1 class="t-h3">Orders</h1><p>When the money has come, press Purchased and the bags leave your count. If they did not buy, press Not purchased and the bags come back.</p></div></div>
+      <p class="linkbox" id="orders-off" hidden>Orders are not being saved yet, because the orders database is not set up. They still reach you on WhatsApp.</p>
+      <div class="desk"><div class="desk-main"><h2 class="t-h3">Waiting for your answer</h2><ul class="rows" id="orders-waiting"></ul>
+        <h2 class="t-h3">Finished</h2><ul class="rows" id="orders-done"></ul></div>
+        <aside><h2 class="t-h3">Bags left</h2><ul class="left-list" id="left-list"></ul></aside></div>
+    </section>
+
+    <section role="tabpanel" id="p-items" aria-labelledby="t-items">
+      <div class="head"><div><h1 class="t-h3">Items and prices</h1><p>Type today's prices and how many bags are in the shop, then press Save. Leave the bags box empty if you do not want to count them.</p></div><button class="btn btn-main" type="button" id="add-item"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#plus-bold"/></svg>Add an item</button></div>
+      <ul class="rows" id="items"></ul>
+      <div class="savebar" id="savebar" hidden><b id="savebar-text"></b><button class="btn btn-line sm" type="button" id="undo-prices">Undo</button><button class="btn btn-main sm" type="button" id="save-prices">Save</button></div>
+    </section>
+
+    <section role="tabpanel" id="p-shop" aria-labelledby="t-shop" hidden>
+      <div class="head"><div><h1 class="t-h3">Shop details</h1><p>These show on every page of the website.</p></div></div>
+      <form class="fields" id="shop-form" novalidate>
+        <fieldset><legend>Phone numbers</legend>
+          <div class="two"><label>First number (the Call button uses this)<input name="phone1" type="tel" inputmode="numeric" maxlength="14"></label><label>Second number<input name="phone2" type="tel" inputmode="numeric" maxlength="14"></label></div>
+          <label>WhatsApp orders go to<select name="whatsapp"></select></label></fieldset>
+        <fieldset><legend>Opening hours</legend>
+          <div class="two"><label>Morning opens<input name="o1" type="time"></label><label>Morning closes<input name="c1" type="time"></label><label>Evening opens<input name="o2" type="time"></label><label>Evening closes<input name="c2" type="time"></label></div>
+          <div class="days" role="group" aria-label="Weekly holiday"><span>Weekly holiday (leave all unticked if you open every day)</span><div id="days"></div></div></fieldset>
+        <fieldset><legend>Address</legend>
+          <label>Address in English<textarea name="address" rows="2" maxlength="300"></textarea></label><label>Address in Telugu<textarea name="addressTe" rows="2" maxlength="300" lang="te"></textarea></label>
+          <label>Google Maps link<input name="mapUrl" type="url" placeholder="https://maps.app.goo.gl/"><small>In Google Maps open your shop, press Share, copy the link and paste it here.</small></label></fieldset>
+        <fieldset><legend>Notices and GST</legend>
+          <label>GST number<input name="gst" maxlength="20" autocapitalize="characters"><small>Leave it empty until you have one. It then shows at the bottom of the website.</small></label>
+          <label>Notice in English<input name="notice" maxlength="200" placeholder="Shop closed on 14 January for Sankranti"></label><label>Notice in Telugu<input name="noticeTe" maxlength="200" lang="te"></label>
+          <label class="check"><input type="checkbox" name="samplePrices">Show the line "These are sample prices"</label><small>Untick this once you have entered your real prices.</small></fieldset>
+        <p class="error" id="shop-error" role="alert"></p><button class="btn btn-main" type="submit">Save shop details</button>
+      </form>
+    </section>
+
+    <section role="tabpanel" id="p-gallery" aria-labelledby="t-gallery" hidden>
+      <div class="head"><div><h1 class="t-h3">Gallery</h1><p>Photos of your shop, godown and rice. The section is hidden on the website until you add one.</p></div><label class="btn btn-main file">Add photos<input type="file" id="add-gallery" accept="image/jpeg,image/png,image/webp" multiple></label></div>
+      <ul class="tiles" id="gallery"></ul>
+    </section>
+
+    <section role="tabpanel" id="p-videos" aria-labelledby="t-videos" hidden>
+      <div class="head"><div><h1 class="t-h3">Videos</h1><p>Upload a short video (24 MB at most), or paste a YouTube link for a longer one.</p></div></div>
+      <form class="fields" id="video-form" novalidate><div class="two"><label>Title<input name="title" maxlength="100"></label><label>YouTube link<input name="youtube" type="url" placeholder="https://youtube.com/shorts/"></label></div><label>Or a video file<input name="file" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+        <p class="error" id="video-error" role="alert"></p><button class="btn btn-main" type="submit">Add video</button></form>
+      <ul class="tiles" id="videos"></ul>
+    </section>
+
+    <section role="tabpanel" id="p-reviews" aria-labelledby="t-reviews" hidden>
+      <div class="head"><div><h1 class="t-h3">Reviews</h1><p>Send this link after a delivery. New reviews wait here until you approve them.</p></div><button class="btn btn-main" type="button" id="copy-link">Copy review link</button></div>
+      <p class="linkbox" id="review-link"></p>
+      <h2 class="t-h3">Waiting for you</h2><ul class="rows" id="pending"></ul>
+      <h2 class="t-h3">On the website</h2><p>The first 6 show on the shop page.</p><ul class="rows" id="reviews"></ul>
+      <details class="manual"><summary>Add a review a customer sent you</summary><p>Ask them before you use their name.</p>
+        <form class="fields" id="review-form" novalidate><div class="two"><label>Name<input name="name" maxlength="60"></label><label>Town<input name="place" maxlength="60"></label></div><label>Stars<select name="rating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label><label>What they said<textarea name="text" rows="3" maxlength="500"></textarea></label><p class="error" id="review-error" role="alert"></p><button class="btn btn-main" type="submit">Add review</button></form></details>
+    </section>
+  </main>
+</div>
+
+<dialog class="sheet edit" id="editor" aria-labelledby="ed-title">
+  <form id="item-form" class="fields" novalidate>
+    <h2 class="t-h3" id="ed-title">Add an item</h2>
+    <fieldset><legend>Name</legend><div class="two"><label>Name in English<input name="name" maxlength="80"></label><label>Name in Telugu<input name="nameTe" maxlength="80" lang="te"></label></div>
+      <div class="two"><label>Type (used for the filter buttons)<select name="pick"></select></label><label id="own-type" hidden>Type your own<input name="type" maxlength="40" placeholder="For example Kurnool Sona"></label></div>
+      <label>Type in Telugu<input name="typeTe" maxlength="40" lang="te"></label>
+      <label>Brand on the bag (optional)<input name="brand" maxlength="60"></label></fieldset>
+    <fieldset><legend>Price</legend><div class="three"><label>Our price (₹)<input name="price" inputmode="numeric" maxlength="8"></label><label>Online price (₹)<input name="online" inputmode="numeric" maxlength="8"></label><label>Bag weight (kg)<input name="kg" inputmode="decimal" maxlength="6"></label></div>
+      <p class="see" id="see" aria-live="polite"></p>
+      <small>Leave our price empty to show "Ask for today's price". Leave the online price empty to show no saving.</small></fieldset>
+    <fieldset><legend>Bags in the shop</legend><label>Bags left<input name="bags" inputmode="numeric" maxlength="6"></label><small id="bags-note"></small></fieldset>
+    <fieldset><legend>Pictures</legend><small>The first picture is the main one. Photos of any size are fitted for you. Press Adjust to zoom, move or turn one.</small>
+      <ul class="pics" id="pics"></ul>
+      <div class="acts"><label class="btn btn-line sm file">Upload photos<input type="file" id="add-photos" accept="image/jpeg,image/png,image/webp" multiple></label></div>
+      <p id="pics-busy" hidden role="status">Preparing and uploading the photo</p>
+      <span class="lbl">Or use a drawn bag</span><div class="bags" id="bags"></div></fieldset>
+    <fieldset><legend>About this rice</legend><div class="three" id="about"></div><label>In English<textarea name="desc" rows="2" maxlength="400"></textarea></label><label>In Telugu<textarea name="descTe" rows="2" maxlength="400" lang="te"></textarea></label></fieldset>
+    <label class="check"><input type="checkbox" name="stock">In stock</label><label class="check"><input type="checkbox" name="hidden">Hide from the website</label>
+    <p class="error" id="ed-error" role="alert"></p>
+    <div class="ed-btns"><button class="btn btn-line" type="button" id="ed-cancel">Cancel</button><button class="btn btn-main" type="submit" id="ed-save">Save item</button></div>
+  </form>
+</dialog>
+
+<dialog class="sheet adjust" id="adjust" aria-labelledby="ad-title">
+  <div class="fields"><h2 class="t-h3" id="ad-title">Adjust the photo</h2>
+    <canvas id="stage" width="900" height="1080" tabindex="0" aria-label="Drag the photo to move it. Arrow keys also move it."></canvas>
+    <label>Zoom<input type="range" id="zoom" min="0" max="100" value="0"></label>
+    <div class="acts"><button class="btn btn-line sm" type="button" id="ad-fill">Fill the frame</button><button class="btn btn-line sm" type="button" id="ad-whole">Show whole photo</button><button class="btn btn-line sm" type="button" id="ad-turn">Turn</button><button class="btn btn-line sm" type="button" id="ad-auto">Clean and centre</button></div>
+    <p class="error" id="ad-error" role="alert"></p>
+    <div class="ed-btns"><button class="btn btn-line" type="button" id="ad-cancel">Cancel</button><button class="btn btn-main" type="button" id="ad-save">Use this photo</button></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

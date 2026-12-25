@@ -1,0 +1,181 @@
+{
+ "shop": {
+  "phones": [
+   "9440074215",
+   "7993590886"
+  ],
+  "whatsapp": "9440074215",
+  "hours": [
+   [
+    "06:00",
+    "14:00"
+   ],
+   [
+    "16:00",
+    "20:00"
+   ]
+  ],
+  "closedDays": [],
+  "address": "Old Market, Mandi Bazaar, Kadapa, Andhra Pradesh 516001",
+  "addressTe": "ఓల్డ్ మార్కెట్, మండీ బజార్, కడప, ఆంధ్రప్రదేశ్ 516001",
+  "mapUrl": "",
+  "gst": "",
+  "notice": "",
+  "noticeTe": "",
+  "samplePrices": true,
+  "pricesAt": ""
+ },
+ "products": [
+  {
+   "id": "hmt-raw-rice",
+   "name": "HMT raw rice",
+   "nameTe": "HMT పచ్చి బియ్యం",
+   "type": "HMT",
+   "typeTe": "HMT",
+   "brand": "",
+   "desc": "Slim, fine grains for everyday meals. Cooks soft and light.",
+   "descTe": "సన్నని గింజలు, రోజువారీ భోజనానికి. మెత్తగా, తేలికగా ఉడుకుతుంది.",
+   "kg": 26,
+   "price": 2125,
+   "online": 2500,
+   "stock": true,
+   "hidden": false,
+   "photos": [
+    "/assets/bags/hmt.webp"
+   ],
+   "grain": "fine",
+   "age": "",
+   "use": ""
+  },
+  {
+   "id": "sona-masoori",
+   "name": "Sona Masoori raw rice",
+   "nameTe": "సోనా మసూరి పచ్చి బియ్యం",
+   "type": "Sona Masoori",
+   "typeTe": "సోనా మసూరి",
+   "brand": "",
+   "desc": "A familiar everyday rice. Goes well with pappu, sambar and curd.",
+   "descTe": "అందరికీ తెలిసిన రోజువారీ బియ్యం. పప్పు, సాంబారు, పెరుగుతో బాగుంటుంది.",
+   "kg": 26,
+   "price": 1716,
+   "online": 2262,
+   "stock": true,
+   "hidden": false,
+   "photos": [
+    "/assets/bags/sona.webp"
+   ],
+   "grain": "fine",
+   "age": "",
+   "use": ""
+  },
+  {
+   "id": "nellore-sannalu",
+   "name": "Nellore sannalu",
+   "nameTe": "నెల్లూరు సన్నాలు",
+   "type": "Nellore",
+   "typeTe": "నెల్లూరు",
+   "brand": "",
+   "desc": "Slim Nellore rice, the Molagolukulu kind. Ask us how the present lot cooks.",
+   "descTe": "నెల్లూరు మొలగొలుకులు రకం సన్న బియ్యం. ప్రస్తుత సరుకు ఎలా ఉడుకుతుందో మమ్మల్ని అడగండి.",
+   "kg": 26,
+   "price": 1456,
+   "online": null,
+   "stock": true,
+   "hidden": false,
+   "photos": [
+    "/assets/bags/nellore.webp"
+   ],
+   "grain": "fine",
+   "age": "",
+   "use": ""
+  },
+  {
+   "id": "hmt-premium",
+   "name": "HMT premium",
+   "nameTe": "HMT ప్రీమియం",
+   "type": "HMT",
+   "typeTe": "HMT",
+   "brand": "",
+   "desc": "Our finer HMT, for guests and special days.",
+   "descTe": "అతిథులకు, ప్రత్యేక రోజులకు ఇంకా మేలైన HMT.",
+   "kg": 26,
+   "price": 2199,
+   "online": 2600,
+   "stock": true,
+   "hidden": false,
+   "photos": [
+    "/assets/bags/hmtpremium.webp"
+   ],
+   "grain": "fine",
+   "age": "",
+   "use": ""
+  },
+  {
+   "id": "lachkari-kolam",
+   "name": "Lachkari Kolam",
+   "nameTe": "లచ్కరి కోలం",
+   "type": "Kolam",
+   "typeTe": "కోలం",
+   "brand": "",
+   "desc": "Small, fine grains with a mild smell of their own. For daily meals.",
+   "descTe": "చిన్న, సన్నని గింజలు, తేలికపాటి సువాసన. రోజువారీ భోజనానికి.",
+   "kg": 26,
+   "price": 1920,
+   "online": 2500,
+   "stock": true,
+   "hidden": false,
+   "photos": [
+    "/assets/bags/kolam.webp"
+   ],
+   "grain": "fine",
+   "age": "",
+   "use": ""
+  },
+  {
+   "id": "hmt-daily",
+   "name": "HMT daily",
+   "nameTe": "HMT డైలీ",
+   "type": "HMT",
+   "typeTe": "HMT",
+   "brand": "",
+   "desc": "The lower priced HMT, for big families and hostels.",
+   "descTe": "తక్కువ ధరలో HMT. పెద్ద కుటుంబాలకు, హాస్టళ్లకు.",
+   "kg": 26,
+   "price": 1749,
+   "online": 2054,
+   "stock": true,
+   "hidden": false,
+   "photos": [
+    "/assets/bags/hmtdaily.webp"
+   ],
+   "grain": "fine",
+   "age": "",
+   "use": ""
+  },
+  {
+   "id": "bpt-5204",
+   "name": "BPT 5204 (Samba Masoori)",
+   "nameTe": "బిపిటి 5204 (సాంబ మసూరి)",
+   "type": "BPT",
+   "typeTe": "బిపిటి",
+   "brand": "",
+   "desc": "The well known Andhra variety from Bapatla, eaten daily across the state.",
+   "descTe": "బాపట్లలో పుట్టిన ప్రసిద్ధ ఆంధ్ర రకం. రాష్ట్రమంతా రోజూ తినే బియ్యం.",
+   "kg": 26,
+   "price": null,
+   "online": null,
+   "stock": true,
+   "hidden": false,
+   "photos": [
+    "/assets/bags/bpt.webp"
+   ],
+   "grain": "fine",
+   "age": "",
+   "use": ""
+  }
+ ],
+ "gallery": [],
+ "videos": [],
+ "reviews": [],
+ "updated": ""
+}

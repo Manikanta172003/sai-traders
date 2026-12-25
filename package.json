@@ -1,0 +1,11 @@
+{
+  "name": "sai-traders",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev --port 8790",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

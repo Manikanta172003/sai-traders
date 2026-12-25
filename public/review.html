@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6B817">
+<link rel="icon" href="/assets/brand/favicon.png" type="image/png">
+<link rel="stylesheet" href="/css/site.css">
+<title>Write a review | Sai Traders, Kadapa</title><meta name="description" content="Tell other buyers how your rice was.">
+<script type="module" src="/js/page.js"></script></head>
+<body><header class="site-head solid">
+  <a class="logo" href="/" aria-label="Sai Traders"><img src="/assets/brand/mark.svg" alt="" width="44" height="44"><span><b>Sai Traders</b><i lang="te">సాయి ట్రేడర్స్</i></span></a>
+  <div class="langs" role="group" aria-label="Language" data-te-label="భాష"><button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button></div>
+</header>
+<main class="page"><h1 class="t-h2" data-te="బియ్యం ఎలా ఉంది?">How was the rice?</h1>
+<p class="t-lead" data-te="మీరు రాసింది ముందు మేము చదివి, తర్వాత వెబ్‌సైట్‌లో పెడతాము.">We read every review before it goes on the website.</p>
+<form class="review-form" id="review-form" novalidate>
+  <fieldset class="rate"><legend data-te="ఎన్ని స్టార్లు?">How many stars?</legend>
+    <input type="radio" name="rating" id="r5" value="5"><label for="r5"><span class="vh">5</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#star-fill"/></svg></label>
+    <input type="radio" name="rating" id="r4" value="4"><label for="r4"><span class="vh">4</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#star-fill"/></svg></label>
+    <input type="radio" name="rating" id="r3" value="3"><label for="r3"><span class="vh">3</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#star-fill"/></svg></label>
+    <input type="radio" name="rating" id="r2" value="2"><label for="r2"><span class="vh">2</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#star-fill"/></svg></label>
+    <input type="radio" name="rating" id="r1" value="1"><label for="r1"><span class="vh">1</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#star-fill"/></svg></label>
+  </fieldset>
+  <label><span data-te="మీ పేరు">Your name</span><input name="name" maxlength="60" autocomplete="name"></label>
+  <label><span data-te="ఊరు (రాయకపోయినా పర్వాలేదు)">Town (optional)</span><input name="place" maxlength="60" autocomplete="address-level2"></label>
+  <label><span data-te="బియ్యం గురించి చెప్పండి">Tell us about the rice</span><textarea name="text" rows="4" maxlength="500"></textarea></label>
+  <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="error" id="review-error" role="alert"></p>
+  <button class="btn btn-main" type="submit" data-te="అభిప్రాయం పంపండి">Send review</button>
+</form>
+<div id="review-done" hidden><p class="t-lead" role="status" data-te="ధన్యవాదాలు. మీ అభిప్రాయం మాకు అందింది.">Thank you. Your review has reached us.</p><p><a class="btn btn-main" href="/" data-te="దుకాణానికి తిరిగి వెళ్ళండి">Back to the shop</a></p></div>
+</main></body></html>
