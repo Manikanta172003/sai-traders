@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "wrangler pages dev --port 8790",
-    "deploy": "wrangler pages deploy"
+    "deploy": "wrangler pages deploy",
+    "owner": "echo 1 of 2: type the EMAIL you will log in with, then press Enter && wrangler pages secret put ADMIN_EMAILS --project-name sai-traders && echo 2 of 2: type a NEW PASSWORD of 12 or more letters and numbers, then press Enter && wrangler pages secret put ADMIN_PASSWORD --project-name sai-traders && wrangler pages deploy --commit-dirty=true"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

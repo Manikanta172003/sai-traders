@@ -2,19 +2,28 @@ name = "sai-traders"
 pages_build_output_dir = "public"
 compatibility_date = "2025-09-01"
 
-# Free Workers KV storage: prices, shop details, uploaded photos and short videos (max 25 MB each).
-# The id is filled in when the site is first published. Local testing does not need it.
+# Testing on this computer: its own prices, photos and orders. Nothing here touches the live website.
 [[kv_namespaces]]
 binding = "STORE"
 id = "local-only-until-published"
 
-# Free D1 database: orders and how many bags are left. The id is filled in when the site is first published.
 [[d1_databases]]
 binding = "DB"
 database_name = "sai-traders"
 database_id = "local-only-until-published"
 preview_database_id = "DB"
 
-# Automatic Telugu with Cloudflare's own translator. Turn this on when the site is published (it needs the Cloudflare login).
-# [ai]
-# binding = "AI"
+# The live website, https://sai-traders.pages.dev (free plan).
+# STORE: prices, shop details, uploaded photos and short videos (max 25 MB each). DB: orders and bags left.
+# AI: automatic Telugu with Cloudflare's own translator.
+[[env.production.kv_namespaces]]
+binding = "STORE"
+id = "a0af6c4681b64e829bcbe3089ec40a92"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "sai-traders"
+database_id = "82cf9e2d-8863-4131-948c-188d6130469c"
+
+[env.production.ai]
+binding = "AI"

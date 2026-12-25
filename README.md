@@ -55,56 +55,37 @@ They stay still for anyone whose phone or computer has animations turned off, un
 
 A phone browser in "Desktop site" mode lays a page out about 980 px wide and shrinks it. `public/js/fit.js` puts the phone page back at its normal size, so both modes look the same. It does nothing on computers and tablets. In the css, write parts of the screen as `calc(30*var(--vw))`, `var(--svh)` or `var(--dvh)` instead of `30vw`, `svh` or `dvh`, so they follow it.
 
-## Before you publish
+## The live website
 
-1. In the owner page, put in the real rice list, prices and photos. For each rice you can also choose the grain, the age and what it is best for. Leave them empty if you are not sure, and the shop page will not show them.
-2. In Shop details, paste the Google Maps link and check the courier charges. When the prices are real, press **These are my real prices** in Items and prices. Until then the online prices and savings stay hidden from buyers.
-3. In Shop details, fill in the GST number, FSSAI number, legal name and UPI name.
-4. Ask someone who reads Telugu well to read the shop page once.
+The shop is at **https://sai-traders.pages.dev** and the owner page is at **https://sai-traders.pages.dev/admin/** (Cloudflare Pages, free plan). Prices, photos and orders added in the online owner page are kept online. The copy on this computer is only for testing and has its own data.
 
-## Publish on Cloudflare (free plan)
+### Set or change the owner login
 
-Run these one at a time in this folder. The first one opens a browser so you can log in to Cloudflare.
+Run this in the project folder. It asks for the email, then the new password, then puts them online. After 8 wrong passwords from one connection the login waits 15 minutes.
 
 ```powershell
-npx wrangler login
+npm.cmd run owner
 ```
+
+Several emails can log in: type them with commas between. Do not reuse the test password.
+
+### Put code changes online
 
 ```powershell
-npx wrangler kv namespace create STORE
+npm.cmd run deploy
 ```
 
-```powershell
-npx wrangler d1 create sai-traders
-```
+### Fill in first
 
-Copy the two ids they print into `wrangler.toml`, in place of `local-only-until-published`: the first one under `kv_namespaces`, the second one as `database_id`. In the same file, remove the `#` before `[ai]` and `binding = "AI"` to turn on the better Telugu translator. Then:
+1. Items and prices: the real rice list, prices and photos. For each rice you can also choose the grain, the age and what it is best for. Leave them empty if you are not sure, and the shop page will not show them.
+2. When the prices are real, press **These are my real prices**. Until then buyers see "These are sample prices", and the online prices and savings stay hidden.
+3. Shop details: GST number, FSSAI number, legal name, UPI name, Google Maps link and the real courier charges.
+4. Orders: press **Turn on alerts** on each phone.
+5. Ask someone who reads Telugu well to read the shop page once.
 
-```powershell
-npx wrangler pages project create sai-traders --production-branch main
-```
+### If you ever publish it again from the start
 
-```powershell
-npx wrangler pages secret put ADMIN_EMAILS --project-name sai-traders
-```
-
-```powershell
-npx wrangler pages secret put ADMIN_PASSWORD --project-name sai-traders
-```
-
-```powershell
-npx wrangler pages secret put SESSION_SECRET --project-name sai-traders
-```
-
-```powershell
-npm run deploy
-```
-
-- `ADMIN_EMAILS`: the owner emails, with commas between them.
-- `ADMIN_PASSWORD`: a new strong password. Do not reuse the test one.
-- `SESSION_SECRET`: any random text of 32 characters or more.
-- Prices and photos added on this computer do not go online with the site. Add them again in the online owner page.
-- Once the web address is known, change `og:image` in `public/index.html` to the full address, so WhatsApp shows the picture when someone shares the link.
+`npx wrangler login`, then `npx wrangler kv namespace create STORE` and `npx wrangler d1 create sai-traders`. Put the two ids in `wrangler.toml`, in the part for the live website. Then `npx wrangler pages project create sai-traders --production-branch main`, set the secret `SESSION_SECRET` (any random text of 32 characters or more) with `npx wrangler pages secret put SESSION_SECRET --project-name sai-traders`, and run `npm.cmd run owner`. If the web address changes, change it in the first lines of `public/index.html` too, so WhatsApp shows the picture when someone shares the link.
 
 ## Where things are
 
