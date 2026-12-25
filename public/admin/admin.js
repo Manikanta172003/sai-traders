@@ -206,7 +206,7 @@ $("#items").addEventListener("click", e => {
   if (b.dataset.do === "del" && confirm(`Delete ${p.name}? This cannot be undone. To remove it for a while, press Edit and tick "Hide from the website".`)) { delete draft[id]; quick(c => { c.products.splice(at(c), 1); }, "Item deleted."); }
 });
 
-$("#sample-off").onclick = () => { if (Object.keys(draft).length) return toast("Save the prices you typed first.", true); if (confirm("Are all the prices, and the online prices beside them, real? Buyers will see them as today's prices.")) quick(c => { c.shop.samplePrices = false; }, "The sample line is off.").then(() => { S.samplePrices.checked = cat.shop.samplePrices; }); };
+$("#sample-off").onclick = () => { if (Object.keys(draft).length) return toast("Save the prices you typed first.", true); if (confirm("Are all the prices, and the online prices beside them, real? Buyers will see them as today's prices.")) quick(c => { c.shop.samplePrices = false; }, "Done. Buyers now see the online price and the saving.").then(() => { S.samplePrices.checked = cat.shop.samplePrices; }); };
 const okBags = v => v === null || (Number.isInteger(v) && v >= 0 && v <= 100000);
 
 /* ---------- item editor ---------- */

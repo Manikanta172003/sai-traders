@@ -53,7 +53,6 @@ function drawSafe() {
 }
 function drawNotes() {
   drawSafe();
-  $("#sample-note").hidden = !shop?.samplePrices;
   const at = shop?.pricesAt && new Date(shop.pricesAt);
   $("#fresh").textContent = at && !shop.samplePrices ? t("Prices changed on ", "ధరలు మార్చిన తేదీ: ") + at.toLocaleDateString(isTe() ? "te-IN-u-nu-latn" : "en-IN", {day: "numeric", month: "long", timeZone: "Asia/Kolkata"}) + "." : "";
 }
@@ -112,7 +111,7 @@ function drawCart() {
   $("#bar").hidden = !T.bags; document.body.classList.toggle("has-bar", !!T.bags);
   $("#bar-text").innerHTML = `<b>${bagWord(T.bags)}</b>${money}`;
   $("#quick").hidden = !!T.bags; $("#safe").hidden = !T.bags;
-  $("#details").hidden = !T.bags || sent; drawHow(T); drawAgain(); drawChat(T);
+  $("#details").hidden = !T.bags || sent; drawHow(T); drawAgain();
   if (sent) {
     $("#cart-in").innerHTML = `<div class="sent"><p class="t-lead">${t("WhatsApp is open with your order typed in. Press send there to reach us.", "మీ ఆర్డర్‌తో వాట్సాప్ తెరుచుకుంది. అక్కడ సెండ్ నొక్కితే మాకు అందుతుంది.")}</p><p>${t(`Your order number is <b>${order.code}</b>.`, `మీ ఆర్డర్ నంబర్ <b>${order.code}</b>.`)}</p>
       <p>${shop ? t(`We reply during shop hours, ${hoursText()}.`, `పని వేళల్లో జవాబిస్తాము: ${hoursText()}.`) + (openState().open ? "" : " " + t("The shop is closed now, so the reply can take a little time.", "ఇప్పుడు దుకాణం మూసి ఉంది, జవాబుకు కొంచెం సమయం పట్టవచ్చు.")) : ""}</p>
@@ -126,7 +125,7 @@ function drawCart() {
       <span class="stepper" data-id="${p.id}" role="group">${stepper(n, t(`Bags of ${p.name}`, `${p.nameTe || p.name} బస్తాలు`))}</span></div>
       <strong>${p.price ? rupee(p.price * n) : ""}</strong></li>`).join("")}</ul>
     <dl class="sum"><div><dt>${t("Total weight", "మొత్తం బరువు")}</dt><dd>${niceKg(T.kg)} ${t("kg", "కిలోలు")}</dd></div>
-      <div><dt>${t("Courier", "కొరియర్")}</dt><dd>${collect ? t("None, you collect it", "లేదు, మీరే తీసుకుంటారు") : est ? t(`About ${rupee(est.rs)} to ${est.name}`, `${est.name}: సుమారు ${rupee(est.rs)}`) : t("Told on WhatsApp", "వాట్సాప్‌లో చెప్తాము")}</dd></div>
+      <div><dt>${t("Courier", "కొరియర్")}</dt><dd>${collect ? t("None, you collect it", "లేదు, మీరే తీసుకుంటారు") : est ? t(`About ${rupee(est.rs)} to ${est.name}`, `${est.name}: సుమారు ${rupee(est.rs)}`) : t("Extra, told on WhatsApp", "వేరు, వాట్సాప్‌లో చెప్తాము")}</dd></div>
       <div class="big"><dt>${t("Price of bags", "బస్తాల ధర")}</dt><dd>${money || t("On WhatsApp", "వాట్సాప్‌లో")}${money && T.ask ? ` + ${t("items to be priced", "ధర చెప్పాల్సినవి")}` : ""}</dd></div>
       ${est && money && !T.ask ? `<div><dt>${t("With courier", "కొరియర్‌తో కలిపి")}</dt><dd>${t(`About ${rupee(T.rs + est.rs)}`, `సుమారు ${rupee(T.rs + est.rs)}`)}</dd></div>` : ""}</dl>
     ${T.bags >= BULK ? `<p class="notice">${t("For bulk orders we take an advance and arrange delivery with you on WhatsApp.", "ఎక్కువ బస్తాలకు అడ్వాన్స్ తీసుకుని, డెలివరీ గురించి వాట్సాప్‌లో మాట్లాడతాము.")}</p>` : ""}`;
@@ -163,16 +162,6 @@ function message(T = totals(), d = store.get("details", {})) {
     ...(collect ? ["", t("*I will collect it from the shop*", "*దుకాణానికి వచ్చి తీసుకుంటాను*"), d.name, d.phone, "", t("Please confirm the price, UPI details and when I can come.", "ధర, UPI వివరాలు, ఎప్పుడు రావచ్చో చెప్పండి.")]
       : [est ? t(`_Courier estimate shown: about ${rupee(est.rs)} to ${est.name}_`, `_వెబ్‌సైట్‌లో చూపిన కొరియర్ అంచనా: సుమారు ${rupee(est.rs)} (${est.name})_`) : t("_Courier charge is extra_", "_కొరియర్ ఖర్చు వేరు_"), "",
         t("*Send to*", "*పంపాల్సిన చిరునామా*"), d.name, d.phone, d.address, `PIN ${d.pin}`, "", t("Please confirm the price, courier charge and UPI details.", "ధర, కొరియర్ ఖర్చు, UPI వివరాలు చెప్పండి.")])].join("\n");
-}
-// The same message, shown beside the three steps: the visitor's own order, or an example while it is empty
-function drawChat(T) {
-  if (!items.length) return;
-  const own = T.bags > 0, p = items.find(x => x.price && x.stock), saved = store.get("details", {});
-  if (!own && !p) { $(".chat").hidden = true; return; }
-  const d = {name: saved.name || t("Your name", "మీ పేరు"), phone: saved.phone || t("Your phone number", "మీ ఫోన్ నంబర్"), address: saved.address || t("Your address", "మీ చిరునామా"), pin: saved.pin || t("code", "కోడ్")};
-  $(".chat").hidden = false; $("#bubble").lang = isTe() ? "te" : "en";
-  $("#chat-cap").textContent = own ? t("Your order so far. This is what opens in WhatsApp.", "ఇప్పటి వరకు మీ ఆర్డర్. వాట్సాప్‌లో ఇదే తెరుచుకుంటుంది.") : t("Example of the message that opens in WhatsApp", "వాట్సాప్‌లో తెరుచుకునే మెసేజ్ ఇలా ఉంటుంది (ఉదాహరణ)");
-  $("#bubble").innerHTML = esc(message(own ? T : {l: [{p, n: 1}], bags: 1, kg: p.kg, rs: p.price, ask: false}, d)).replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/_([^_\n]+)_/g, "$1");
 }
 const orderLink = () => waLink(shop?.whatsapp || "9440074215", message());
 F.forEach(k => { form.elements[k].value = store.get("details", {})[k] || ""; });

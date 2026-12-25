@@ -56,7 +56,7 @@
 
     <section role="tabpanel" id="p-items" aria-labelledby="t-items">
       <div class="head"><div><h1 class="t-h3">Items and prices</h1><p>Type today's prices and how many bags are in the shop, then press Save. Leave the bags box empty if you do not want to count them.</p></div><button class="btn btn-main" type="button" id="add-item"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#plus-bold"/></svg>Add an item</button></div>
-      <div class="alerts" id="sample-hint" hidden><div><b>Sample prices are on</b><p>Buyers see the line "These are sample prices", and the online price and the saving stay hidden. After you type your real prices, turn it off.</p></div><div class="acts"><button class="btn btn-main sm" type="button" id="sample-off">These are my real prices</button></div></div>
+      <div class="alerts" id="sample-hint" hidden><div><b>Are these your real prices?</b><p>The shop started with sample prices, and buyers can already see them and order. Type your real prices first, then press the button. Until then the online price and the saving stay hidden from buyers.</p></div><div class="acts"><button class="btn btn-main sm" type="button" id="sample-off">These are my real prices</button></div></div>
       <ul class="rows" id="items"></ul>
       <div class="savebar" id="savebar" hidden><b id="savebar-text"></b><button class="btn btn-line sm" type="button" id="undo-prices">Undo</button><button class="btn btn-main sm" type="button" id="save-prices">Save</button></div>
     </section>
@@ -87,7 +87,7 @@
           <details class="towns"><summary>Towns and charges (<span id="towns-n">0</span>)</summary><ul id="towns"></ul><button class="btn btn-line sm" type="button" id="add-town">Add a town</button></details></fieldset>
         <fieldset><legend>Notices</legend>
           <label>Notice in English<input name="notice" maxlength="200" placeholder="Shop closed on 14 January for Sankranti"></label><label>Notice in Telugu<input name="noticeTe" maxlength="200" lang="te"></label>
-          <label class="check"><input type="checkbox" name="samplePrices">Show the line "These are sample prices"</label><small>Untick this once you have entered your real prices.</small></fieldset>
+          <label class="check"><input type="checkbox" name="samplePrices">Hide the online price and the saving from buyers</label><small>Keep this ticked until your prices, and the online prices beside them, are real.</small></fieldset>
         <p class="error" id="shop-error" role="alert"></p><button class="btn btn-main" type="submit">Save shop details</button>
       </form>
     </section>

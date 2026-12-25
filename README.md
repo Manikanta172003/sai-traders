@@ -78,7 +78,7 @@ npm.cmd run deploy
 ### Fill in first
 
 1. Items and prices: the real rice list, prices and photos. For each rice you can also choose the grain, the age and what it is best for. Leave them empty if you are not sure, and the shop page will not show them.
-2. When the prices are real, press **These are my real prices**. Until then buyers see "These are sample prices", and the online prices and savings stay hidden.
+2. When the prices are real, press **These are my real prices**. Until then the online prices and savings stay hidden from buyers.
 3. Shop details: GST number, FSSAI number, legal name, UPI name, Google Maps link and the real courier charges.
 4. Orders: press **Turn on alerts** on each phone.
 5. Ask someone who reads Telugu well to read the shop page once.
