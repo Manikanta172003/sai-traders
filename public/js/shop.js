@@ -16,7 +16,7 @@ function priceHtml(p) {
   if (!p.price) return `<a class="ask" href="${esc(waLink(shop?.whatsapp || "9440074215", t(`Hello Sai Traders, what is today's price of ${p.name}, ${niceKg(p.kg)} kg bag?`, `నమస్తే సాయి ట్రేడర్స్, ${p.nameTe || p.name} ${niceKg(p.kg)} కిలోల బస్తా ఈ రోజు ధర ఎంత?`)))}" target="_blank" rel="noopener">${icon("whatsapp-logo-fill")}<span>${t("Ask for today's price", "ఈ రోజు ధర అడగండి")}</span></a>`;
   const s = saving(p);
   return `<p class="price"><b>${rupee(p.price)}</b>${s ? ` <s><span class="vh">${t("Online price", "ఆన్‌లైన్ ధర")} </span>${rupee(p.online)}</s>` : ""}</p>
-    <p class="under">${rupee(Math.round(p.price / p.kg * 10) / 10)} ${t("a kg", "కిలోకు")}${s && s.pct ? `<span class="save">${t(`${s.pct}% less than online`, `ఆన్‌లైన్ కంటే ${s.pct}% తక్కువ`)}</span>` : ""}</p>`;
+    <p class="under">${t(`About ${rupee(Math.round(p.price / p.kg))} a kg`, `కిలో సుమారు ${rupee(Math.round(p.price / p.kg))}`)}${s && s.pct ? `<span class="save">${t(`${s.pct}% less than online`, `ఆన్‌లైన్ కంటే ${s.pct}% తక్కువ`)}</span>` : ""}</p>`;
 }
 const stepper = (n, label) => `<button type="button" data-step="-1" aria-label="${esc(t("One less", "ఒకటి తగ్గించు"))}">${icon("minus-bold")}</button><input type="text" inputmode="numeric" value="${n}" maxlength="3" aria-label="${esc(label)}"><button type="button" data-step="1" aria-label="${esc(t("One more", "ఒకటి పెంచు"))}">${icon("plus-bold")}</button>`;
 function buyHtml(p) {
@@ -27,21 +27,23 @@ function buyHtml(p) {
 }
 
 /* ---------- list ---------- */
-const small = s => s.replace(/^(\/assets\/bags\/\w+)\.webp$/, "$1-s.webp");
-const drawn = s => s.startsWith("/assets/bags/");
+const small = s => s.replace(/^(\/assets\/sacks\/\w+)\.webp$/, "$1-s.webp");
+const drawn = s => s.startsWith("/assets/sacks/");
 function drawChips() {
   const types = [...new Map(items.map(p => [p.type, p])).values()];
   if (filter && !types.some(p => p.type === filter)) filter = "";
   $("#chips").innerHTML = [["", t("All", "అన్నీ")], ...types.map(p => [p.type, t(p.type, p.typeTe)])]
     .map(([v, l]) => `<button type="button" data-type="${esc(v)}" aria-pressed="${v === filter}">${esc(l)}</button>`).join("");
 }
+// The last place in the list is for people who do not know the names
+const unsure = () => `<li class="card unsure"><h3>${t("Not sure which rice?", "ఏ బియ్యం తీసుకోవాలో తెలియట్లేదా?")}</h3><p>${t("Tell us what you cook now. We will suggest the closest one.", "ఇప్పుడు ఏ బియ్యం వండుతున్నారో చెప్పండి. దానికి దగ్గరిది చెప్తాము.")}</p><a class="btn btn-wa" href="${esc(waLink(shop?.whatsapp || "9440074215", t("Hello Sai Traders, please help me choose the right rice. Now I use: ", "నమస్తే సాయి ట్రేడర్స్, ఏ బియ్యం మంచిదో చెప్పండి. ఇప్పుడు వాడుతున్నది: ")))}" target="_blank" rel="noopener">${icon("whatsapp-logo-fill")}<span>${t("Ask us", "అడగండి")}</span></a></li>`;
 function drawGrid() {
   const list = items.filter(p => !filter || p.type === filter);
   $("#grid").innerHTML = list.map(p => `<li class="card${p.stock ? "" : " out"}" data-card="${p.id}">
     <button class="pic${drawn(p.photos[0]) ? " drawn" : ""}" type="button" data-open="${p.id}" aria-label="${esc(t(`More about ${p.name}`, `${p.nameTe || p.name} వివరాలు`))}"><img src="${esc(small(p.photos[0]))}" alt="" width="450" height="540" loading="lazy"></button>
     <h3><span>${esc(nm(p))}</span>${sub(p) ? `<small lang="${isTe() ? "en" : "te"}">${esc(sub(p))}</small>` : ""}</h3>
     <p class="kg">${p.brand ? esc(p.brand) + ", " : ""}${t(`${niceKg(p.kg)} kg bag`, `${niceKg(p.kg)} కిలోల బస్తా`)}</p>
-    ${priceHtml(p)}${few(p)}<div class="buy" data-buy="${p.id}">${buyHtml(p)}</div></li>`).join("")
+    ${priceHtml(p)}${few(p)}<div class="buy" data-buy="${p.id}">${buyHtml(p)}</div></li>`).join("") + (list.length && !filter ? unsure() : "")
     || `<li class="none">${t("The list could not be loaded. Call or message us and we will tell you today's prices.", "జాబితా రాలేదు. కాల్ చేయండి లేదా మెసేజ్ పంపండి, ఈ రోజు ధరలు చెప్తాము.")}</li>`;
 }
 function drawSafe() {
@@ -249,11 +251,6 @@ function drawCalc() {
 }
 $("#calc").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; const k = b.parentElement.dataset.calc; calc[k] = Math.min(LIM[k][1], Math.max(LIM[k][0], calc[k] + Number(b.dataset.c))); store.set("calc", calc); drawCalc(); });
 
-/* ---------- words that light up ---------- */
-const tag = $("[data-words]");
-function splitWords() { let i = 0; tag.setAttribute("aria-label", tag.textContent); tag.innerHTML = tag.textContent.split(/\s+/).map(w => `<span aria-hidden="true" style="--i:${i++}">${esc(w)}</span>`).join(" "); }
-new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { tag.classList.add("lit"); o.disconnect(); } }, {threshold: .7}).observe(tag);
-
 /* ---------- call and WhatsApp bar: comes up once the opening, which has its own call button, has gone by ---------- */
 new IntersectionObserver(([e]) => document.body.classList.toggle("past", !e.isIntersecting && e.boundingClientRect.bottom < innerHeight / 2)).observe($(".hero-text"));
 
@@ -266,7 +263,7 @@ function drawMedia() {
 }
 
 /* ---------- start ---------- */
-function drawAll() { splitWords(); drawCalc(); if (!cat) return; drawChips(); drawGrid(); drawNotes(); drawCart(); drawMedia(); if ($("#item").open) drawItem(); }
+function drawAll() { drawCalc(); if (!cat) return; drawChips(); drawGrid(); drawNotes(); drawCart(); drawMedia(); if ($("#item").open) drawItem(); }
 $("#grid").innerHTML = `<li class="ghost"></li>`.repeat(4);
 onLang(drawAll); drawAll(); drawCart();
 cat = await loadCatalog() || {products: []}; items = cat.products;

@@ -1,0 +1,7 @@
+# pictures that changed name on 26 December 2026: open pages, saved lists and shared links still find them
+/assets/bags/* /assets/sacks/:splat 301
+/assets/brand/card.jpg /assets/brand/board-card.jpg 301
+/assets/brand/app-192.png /assets/brand/board-192.png 301
+/assets/brand/app-512.png /assets/brand/board-512.png 301
+/assets/brand/alert.png /assets/brand/board-alert.png 301
+/assets/brand/fav.png /assets/brand/board-tab.png 301

@@ -6,8 +6,9 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const rupee = n => "₹" + Number(n).toLocaleString("en-IN");
 const icon = n => `<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#${n}"/></svg>`;
+const newBags = c => { c.products.forEach(p => { p.photos = p.photos.map(s => s.replace(/^\/assets\/bags\//, "/assets/sacks/")); }); return c; };   // the first bag drawings showed wheat
 const newId = s => (String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "item") + "-" + Math.random().toString(36).slice(2, 6);
-const MAX_PHOTOS = 6, BAGS = ["lakshmi", "lotus", "paddy", "kumkuma", "hmt", "sona", "nellore", "hmtpremium", "hmtdaily", "kolam", "bpt"].map(n => `/assets/bags/${n}.webp`);
+const MAX_PHOTOS = 6, BAGS = ["lakshmi", "lotus", "paddy", "kumkuma", "hmt", "sona", "nellore", "hmtpremium", "hmtdaily", "kolam", "bpt"].map(n => `/assets/sacks/${n}.webp`);
 let cat = null, pending = [], draft = {}, book = {on: false, orders: [], stock: []};
 
 /* ---------- talking to the server ---------- */
@@ -49,7 +50,7 @@ function showLogin() { $$("dialog[open]").forEach(d => d.close()); $("#app-view"
 async function start() {
   try {
     $("#who").textContent = (await api("GET", "/api/admin/me")).email;
-    [cat, pending, book] = await Promise.all([api("GET", "/api/admin/catalog"), api("GET", "/api/admin/reviews").catch(() => []), api("GET", "/api/admin/orders").catch(() => book)]);
+    [cat, pending, book] = await Promise.all([api("GET", "/api/admin/catalog").then(newBags), api("GET", "/api/admin/reviews").catch(() => []), api("GET", "/api/admin/orders").catch(() => book)]);
     $("#login-view").hidden = true; $("#app-view").hidden = false; render(); fillShop(); startAlerts();
     if (waiting().length) openTab($("#t-orders"));
   } catch { showLogin(); }

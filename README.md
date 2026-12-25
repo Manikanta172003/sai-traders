@@ -95,7 +95,7 @@ npm.cmd run deploy
 | `functions/` | Login, prices, orders, bags left, Telugu, photo upload, reviews |
 | `lib/` | Rules shared by the functions |
 | `design/` | Posters: one for WhatsApp, one for A4 printing |
-| `design/logo/` | The logo for any use: English first or Telugu first, for light or dark backgrounds, and a square one for the WhatsApp profile |
+| `design/logo/` | The logo for any use: the painted shop board, English first or Telugu first (`board-…`), the name alone for small places (`name-…`), and a square one for the WhatsApp profile |
 | `PLAN.md` | The design and build plan |
 
-Photos and the short film are from Pexels (film 34721961, free licence), the grains in the rice pour are cut from a Pexels photo of real rice (7421207, free licence), icons are Phosphor (MIT licence), and the font is Anek Telugu (SIL Open Font Licence). The bags, logo, posters and the journey were drawn for this site.
+Photos are from Pexels (free licence), the grains in the rice pour are cut from a Pexels photo of real rice (7421207, free licence), icons are Phosphor (MIT licence), and the font is Anek Telugu. The logo letters were drawn starting from Rakkas (English) and Ponnala (Telugu), and the names on the bags use other open fonts. All the fonts have the SIL Open Font Licence. The bags, logo, posters and the journey were drawn for this site.

@@ -73,5 +73,5 @@ new IntersectionObserver(async ([e], io) => {
   const img = new Image(); img.src = "/assets/motion/rice.webp"; try { await img.decode(); } catch { return; }
   [dark, ...tint] = await Promise.all([sheet(img, "#2A0610", 1), ...SHADE.map(a => sheet(img, "#4A1420", a))]); if (!on) grown = 1;
   let soon = 0; new ResizeObserver(() => { clearTimeout(soon); if (w) soon = setTimeout(fit, 150); else fit(); }).observe(box);
-  add(box, () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }, () => { cancelAnimationFrame(frame); frame = 0; if (!on) { grown = 1; draw(); } });
+  add(box, () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }, () => { cancelAnimationFrame(frame); frame = 0; if (!on) { grown = 1; draw(); } }, "-200px 0px 0px");   // rests once only the heap is left on screen, so it never runs together with the journey below it
 }, {rootMargin: "1800px"}).observe(box);

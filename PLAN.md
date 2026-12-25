@@ -60,6 +60,8 @@ PHONE                          DESKTOP
 
 **Version 4 (25 December 2026), after the owner looked at it on the phone:** the shop name now leads. The opening is a kumkuma panel with a zigzag edge, like the printed top of a rice bag, with the new logo, one line and one button; the photo sits below it with nothing written on it, and no phone number. New logo: a tied rice sack whose two gaps are rice grains, so the sack reads as an S for Sai, and the dot of the "i" is a grain. The rice pour is drawn grain by grain from photos of real rice, sharp on every screen, because the film looked blurred and like poha on a phone. All play and pause buttons are gone; one text link in the footer stops the moving pictures for people who need that.
 
+**Version 5 (26 December 2026), after a designer's review and the owner's note that it still looked made by AI:** the shop name sits at the top left on every page, in a white header that never changes. The sack logo is gone. The new one is the name painted on a shop board, with no symbol. The photo comes first at full width with nothing written on it, and one plain line follows: "We have sold rice in Kadapa for over 30 years". Prices come sooner. Removed: the big "30+", the words that light up, the giant "Raw rice" letters and the film at the end. The rice pour now stands beside the words that explain raw rice. Each bag has its own picture and its own lettering, and the crop on them is drooping paddy, not wheat. Heavy narrow letters are kept for the opening line and the prices only; all other headings are calm. Still to come: real photos of the shop, which should replace the drawn journey.
+
 ## 3. Words
 
 - **Hero:** "A meal is only as good as its rice" / "అన్నం బాగుండాలంటే, బియ్యం బాగుండాలి"

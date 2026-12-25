@@ -138,7 +138,7 @@
    "stock": true,
    "hidden": false,
    "photos": [
-    "/assets/bags/hmt.webp"
+    "/assets/sacks/hmt.webp"
    ],
    "grain": "fine",
    "age": "",
@@ -159,7 +159,7 @@
    "stock": true,
    "hidden": false,
    "photos": [
-    "/assets/bags/sona.webp"
+    "/assets/sacks/sona.webp"
    ],
    "grain": "fine",
    "age": "",
@@ -180,7 +180,7 @@
    "stock": true,
    "hidden": false,
    "photos": [
-    "/assets/bags/nellore.webp"
+    "/assets/sacks/nellore.webp"
    ],
    "grain": "fine",
    "age": "",
@@ -201,7 +201,7 @@
    "stock": true,
    "hidden": false,
    "photos": [
-    "/assets/bags/hmtpremium.webp"
+    "/assets/sacks/hmtpremium.webp"
    ],
    "grain": "fine",
    "age": "",
@@ -222,7 +222,7 @@
    "stock": true,
    "hidden": false,
    "photos": [
-    "/assets/bags/kolam.webp"
+    "/assets/sacks/kolam.webp"
    ],
    "grain": "fine",
    "age": "",
@@ -243,7 +243,7 @@
    "stock": true,
    "hidden": false,
    "photos": [
-    "/assets/bags/hmtdaily.webp"
+    "/assets/sacks/hmtdaily.webp"
    ],
    "grain": "fine",
    "age": "",
@@ -264,7 +264,7 @@
    "stock": true,
    "hidden": false,
    "photos": [
-    "/assets/bags/bpt.webp"
+    "/assets/sacks/bpt.webp"
    ],
    "grain": "fine",
    "age": "",

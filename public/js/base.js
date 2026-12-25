@@ -8,6 +8,8 @@ export const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: keep going without saving */ } }
 };
+// The first set of bag drawings showed wheat. Saved lists still name those files, so they are pointed to the new set.
+export const newBag = s => s.replace(/^\/assets\/bags\//, "/assets/sacks/");
 export const niceKg = n => String(Math.round(n * 100) / 100);
 export const phoneText = p => `${p.slice(0, 5)} ${p.slice(5)}`;
 export const waLink = (p, text) => `https://wa.me/91${p}${text ? "?text=" + encodeURIComponent(text) : ""}`;
@@ -81,7 +83,8 @@ export async function loadCatalog() {
     try { const r = await fetch(url); if (r.ok) { cat = await r.json(); break; } } catch { /* try the copy shipped with the site */ }
   }
   if (!cat) return null;
-  cat.products = cat.products.filter(p => !p.hidden); shop = cat.shop; applyShop();
+  cat.products = cat.products.filter(p => !p.hidden); shop = cat.shop;
+  for (const p of cat.products) p.photos = p.photos.map(newBag); applyShop();
   return cat;
 }
 
@@ -89,6 +92,4 @@ export async function loadCatalog() {
 document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
 onLang(applyShop); applyLang();
 setInterval(applyShop, 60000);
-const top = $(".site-head");
-if (top && $(".hero")) new IntersectionObserver(([e]) => top.classList.toggle("solid", !e.isIntersecting), {rootMargin: "-96px 0px 0px"}).observe($(".hero-text"));
 $$("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });

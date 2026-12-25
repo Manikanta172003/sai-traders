@@ -1,9 +1,9 @@
 /* Owner page: extra styles on top of site.css */
 body{background:var(--husk)}
 .login{min-height:calc(100*var(--dvh));display:grid;place-items:center;padding:16px;background:var(--pasupu)}
-.login-card{background:#fff;border-radius:16px;padding:32px;width:min(100%,400px);display:grid;gap:16px}.login-card .logo b{font-size:30px}
+.login-card{background:#fff;border-radius:16px;padding:32px;width:min(100%,400px);display:grid;gap:16px}
 .sm{min-height:44px;padding:8px 16px;font-size:16px}.btn-line.sm{padding:6px 14px}.danger{color:#B3001B}
-.top{display:flex;align-items:center;gap:8px;padding:12px var(--edge);background:#fff}.top .logo i{color:var(--soft);font-size:12px;max-width:calc(34*var(--vw));overflow:hidden;text-overflow:ellipsis}
+.top{display:flex;align-items:center;gap:8px;padding:12px var(--edge);background:#fff}.top .logo i{color:var(--soft);font-size:12px;overflow:hidden;text-overflow:ellipsis}.top .logo img{height:36px;width:auto}@media(max-width:599px){.top .logo i{display:none}.top .btn{white-space:nowrap}}
 .tabs{position:sticky;top:0;z-index:20;display:flex;gap:24px;padding:0 var(--edge);background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;min-height:48px;font-weight:600;border-bottom:3px solid transparent;color:var(--soft)}.tabs [aria-selected=true]{color:var(--deep);border-color:var(--kumkuma)}
 .count{display:inline-block;margin-left:8px;min-width:24px;padding:0 8px;border-radius:12px;background:var(--kumkuma);color:#fff;font-size:14px}
