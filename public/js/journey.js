@@ -33,7 +33,7 @@ const choose = k => { stay = LONG; go(k, 1400); };    // stay longer where the v
 stops.forEach((b, k) => b.addEventListener("click", () => { if (k !== i) choose(k); else wait(LONG); }));
 let down = null;
 stage.addEventListener("pointerdown", e => { down = e.isPrimary ? [e.clientX, e.clientY] : null; });
-stage.addEventListener("pointerup", e => { if (!down) return; const dx = e.clientX - down[0], dy = e.clientY - down[1]; down = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) choose(i + (dx < 0 ? 1 : -1)); });
+stage.addEventListener("pointerup", e => { if (!down) return; const dx = e.clientX - down[0], dy = e.clientY - down[1]; down = null; if (Math.abs(dx) > 40 * (+document.documentElement.style.zoom || 1) && Math.abs(dx) > Math.abs(dy)) choose(i + (dx < 0 ? 1 : -1)); });
 stage.addEventListener("pointercancel", () => { down = null; });
 new ResizeObserver(() => { if (moving.length) { settle(); wait(STAY); } put(spot(i)); }).observe(stage);
 

@@ -25,6 +25,22 @@ The first time, run `npm.cmd install`, then make a file named `.dev.vars` with t
 
 The shop page says "Only 5 bags left" at five or fewer, and "Out of stock" at zero.
 
+### Courier or collect, and the courier estimate
+
+The buyer chooses "Send by courier" or "Collect from the shop". Collecting needs only a name and a phone number. For a courier order they can choose a town and see about how much it costs. The towns and charges are in the owner page under **Shop details, Courier cost**. They start with the [APSRTC bus parcel rates](https://www.apsrtc.ap.gov.in/Logistics/Parceltariff.pdf) for one 26 kg bag (the 30 kg column, before GST and insurance) and the road distance from Kadapa. Change them to the real charges, or untick the box to hide them. The estimate is not shown for 5 bags or more.
+
+### Alerts on the owner's phone
+
+In **Orders**, press **Turn on alerts** once on each phone. The phone then shows "New rice order" even when the page is closed. On iPhone, first open the owner page in Safari, press Share, choose **Add to Home Screen**, and turn alerts on from there. The alert has no buyer details in it. The key that signs the alerts is made by itself and kept in the database.
+
+### Bill, courier label, Excel
+
+Each order has **Print bill** and **Print courier label** (one label for each bag, two on a page). Choose "Save as PDF" as the printer to send a bill on WhatsApp. **Download for Excel** saves every order as a file. Do this once a week: it is also your backup.
+
+## GST, FSSAI, legal name and UPI name
+
+These are in the owner page under **Shop details**. Each one shows to buyers as soon as it is saved, and is hidden while the box is empty. The last letter of the GST number is checked, so a typing mistake is refused. The UPI name shows in the cart under "Pay safely".
+
 ## Automatic Telugu
 
 In the owner page, type the English and the Telugu box fills in by itself. Read it once and change it if needed: Telugu that you typed yourself is never replaced. Common rice words come from a list in `public/admin/telugu.js`. Other sentences go to Cloudflare's translator (IndicTrans2) when it is turned on, or to the free MyMemory service. Buyers' details are never sent there.
@@ -35,11 +51,16 @@ Four parts of the home page move: a slow camera on the opening photo, rice pouri
 
 They stay still for anyone whose phone or computer has animations turned off, until that person presses "Play motion". On Windows the setting is in Settings, Accessibility, Visual effects, Animation effects.
 
+## Phones: normal and desktop mode
+
+A phone browser in "Desktop site" mode lays a page out about 980 px wide and shrinks it. `public/js/fit.js` puts the phone page back at its normal size, so both modes look the same. It does nothing on computers and tablets. In the css, write parts of the screen as `calc(30*var(--vw))`, `var(--svh)` or `var(--dvh)` instead of `30vw`, `svh` or `dvh`, so they follow it.
+
 ## Before you publish
 
 1. In the owner page, put in the real rice list, prices and photos. For each rice you can also choose the grain, the age and what it is best for. Leave them empty if you are not sure, and the shop page will not show them.
-2. In Shop details, paste the Google Maps link and untick "These are sample prices".
-3. Ask someone who reads Telugu well to read the shop page once.
+2. In Shop details, paste the Google Maps link and check the courier charges. When the prices are real, press **These are my real prices** in Items and prices. Until then the online prices and savings stay hidden from buyers.
+3. In Shop details, fill in the GST number, FSSAI number, legal name and UPI name.
+4. Ask someone who reads Telugu well to read the shop page once.
 
 ## Publish on Cloudflare (free plan)
 

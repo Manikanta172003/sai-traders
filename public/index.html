@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/brand/icon-512.png">
 <link rel="preload" href="/assets/fonts/anek-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/fit.js"></script>
 <script type="module" src="/js/shop.js"></script>
 <script type="module" src="/js/motion.js"></script>
 <script type="module" src="/js/journey.js"></script>
@@ -37,8 +38,8 @@
 <main>
 <section class="hero">
   <picture class="hero-photo">
-    <source media="(max-width: 599px)" type="image/avif" srcset="/assets/photos/yard-tall-900.avif" width="924" height="2030">
-    <source media="(max-width: 599px)" srcset="/assets/photos/yard-tall-900.webp" width="924" height="2030">
+    <source media="(max-width: 599px), (max-device-width: 599px)" type="image/avif" srcset="/assets/photos/yard-tall-900.avif" width="924" height="2030">
+    <source media="(max-width: 599px), (max-device-width: 599px)" srcset="/assets/photos/yard-tall-900.webp" width="924" height="2030">
     <source type="image/avif" srcset="/assets/photos/yard-1280.avif 1280w, /assets/photos/yard-2000.avif 2000w" sizes="100vw">
     <img src="/assets/photos/yard-2000.webp" srcset="/assets/photos/yard-1280.webp 1280w, /assets/photos/yard-2000.webp 2000w" sizes="100vw" width="2000" height="1334" alt="A woman in a pink sari raking gold paddy as it dries in the sun" fetchpriority="high">
   </picture>
@@ -72,6 +73,8 @@
   </div>
   <p class="notice" data-shop="notice" hidden></p>
   <p class="notice" id="sample-note" hidden data-te="ఇవి నమూనా ధరలు. ఈ రోజు ధరను వాట్సాప్‌లో ఖాయం చేస్తాము.">These are sample prices. We confirm today's price on WhatsApp.</p>
+  <div class="again" id="again" hidden><div><h3 class="t-h3" data-te="పోయినసారి ఆర్డర్">Your last order</h3><p id="again-list"></p></div>
+    <div class="row"><button class="btn btn-main" type="button" data-again data-te="మళ్ళీ ఆర్డర్ చేయండి">Order again</button><button class="link" type="button" data-forget data-te="తీసేయండి">Forget it</button></div></div>
   <div class="chips" id="chips" role="group" aria-label="Show" data-te-label="చూపించు"></div>
   <ul class="grid" id="grid" aria-live="polite"></ul>
   <p class="t-small rice-foot"><span id="fresh"></span> <span data-te="బస్తా మీద డిజైన్ మారవచ్చు. లోపల మీరు ఆర్డర్ చేసిన బియ్యమే ఉంటుంది.">The design on the bag can change. The rice inside is always the one you&nbsp;ordered.</span></p>
@@ -196,11 +199,12 @@
     <div><dt data-te="పని వేళలు">Hours</dt><dd class="stack" data-shop="hours"><span>6 AM to 2 PM</span><span>4 PM to 8 PM</span><span>Open every day</span></dd></div>
     <div><dt data-te="చిరునామా">Address</dt><dd><span data-shop="address">Old Market, Mandi Bazaar, Kadapa, Andhra Pradesh 516001</span><a class="link" data-shop="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Mandi+Bazaar+Old+Market+Kadapa+516001" data-te="గూగుల్ మ్యాప్స్‌లో చూడండి">Open in Google Maps</a></dd></div>
     <div><dt data-te="ఫోన్, వాట్సాప్">Phone and WhatsApp</dt><dd class="stack" data-shop="phones"><span class="ph"><a href="tel:+919440074215">94400 74215</a><a class="wa" href="https://wa.me/919440074215" target="_blank" rel="noopener" aria-label="WhatsApp 94400 74215"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#whatsapp-logo-fill"/></svg>WhatsApp</a></span><span class="ph"><a href="tel:+917993590886">79935 90886</a><a class="wa" href="https://wa.me/917993590886" target="_blank" rel="noopener" aria-label="WhatsApp 79935 90886"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#whatsapp-logo-fill"/></svg>WhatsApp</a></span></dd></div>
+    <div data-shop="papers" hidden><dt data-te="ప్రభుత్వ నమోదు">Registered with the government</dt><dd><span class="papers" data-shop="gst"></span><a class="link" data-shop="gst-check" target="_blank" rel="noopener" href="https://services.gst.gov.in/services/searchtp" data-te="GST నంబర్‌ను ప్రభుత్వ వెబ్‌సైట్‌లో చూడండి">Check the GST number on the government website</a></dd></div>
   </dl>
 </section>
 
 <section class="last">
-  <div class="last-film" data-film="/assets/motion/paddy-1120.mp4" data-film-small="/assets/motion/paddy-440.mp4"><picture><source media="(max-width: 599px)" srcset="/assets/motion/paddy-440.webp" width="440" height="720"><img src="/assets/motion/paddy-1120.webp" width="1120" height="630" loading="lazy" alt="Ripe paddy moving in the evening light"></picture></div>
+  <div class="last-film" data-film="/assets/motion/paddy-1120.mp4" data-film-small="/assets/motion/paddy-440.mp4"><picture><source media="(max-width: 599px), (max-device-width: 599px)" srcset="/assets/motion/paddy-440.webp" width="440" height="720"><img src="/assets/motion/paddy-1120.webp" width="1120" height="630" loading="lazy" alt="Ripe paddy moving in the evening light"></picture></div>
   <div class="last-text">
     <h2 class="t-display" data-te="ఈ నెల బస్తా సిద్ధమా?">Ready for this month's bag?</h2>
     <a class="btn btn-sun" href="#rice" data-te="ధరలు చూడండి">See rice and prices</a>
@@ -212,12 +216,13 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo light" href="/" aria-label="Sai Traders"><img src="/assets/brand/mark-light.svg" alt="" width="56" height="56"><span><b>Sai Traders</b><i lang="te">సాయి ట్రేడర్స్</i></span></a>
-    <p><span data-shop="address">Old Market, Mandi Bazaar, Kadapa, Andhra Pradesh 516001</span><span data-shop="gst" hidden></span></p>
+    <p><span data-shop="address">Old Market, Mandi Bazaar, Kadapa, Andhra Pradesh 516001</span><span class="papers" data-shop="gst" hidden></span></p>
     <nav aria-label="More" data-te-label="మరిన్ని"><a href="/policies#delivery" data-te="డెలివరీ, చెల్లింపు">Delivery and payment</a><a href="/policies#replacement" data-te="బస్తా మార్పిడి">Replacement</a><a href="/policies#privacy" data-te="గోప్యత">Privacy</a><a href="/review" data-te="అభిప్రాయం రాయండి">Write a review</a><a href="/admin/" rel="nofollow" data-te="యజమాని లాగిన్">Owner login</a></nav>
     <p class="t-small">© <span data-year>2026</span> Sai Traders, Kadapa</p>
   </div>
 </footer>
 
+<div class="quick" id="quick"><a class="btn btn-line" data-shop="call" href="tel:+919440074215"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#phone-bold"/></svg><span data-te="కాల్ చేయండి">Call us</span></a><a class="btn btn-wa" data-shop="wa" href="https://wa.me/919440074215" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#whatsapp-logo-fill"/></svg><span data-te="వాట్సాప్">WhatsApp</span></a></div>
 <div class="bar" id="bar" hidden><span id="bar-text"></span><button class="btn btn-main" type="button" data-open-cart data-te="ఆర్డర్ చూడండి">View order</button></div>
 
 <dialog class="sheet" id="item" aria-labelledby="item-name"><div id="item-in"></div></dialog>
@@ -226,16 +231,23 @@
   <div class="sheet-head"><h2 class="t-h3" id="cart-title" data-te="మీ ఆర్డర్">Your order</h2><button class="icon-btn" type="button" data-close aria-label="Close" data-te-label="మూసివేయండి"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#x-bold"/></svg></button></div>
   <div id="cart-in"></div>
   <form id="details" novalidate hidden>
-    <h3 class="t-h3" data-te="ఎక్కడికి పంపాలి?">Where should we send it?</h3>
+    <fieldset class="how-pick"><legend class="t-h3" data-te="బస్తా ఎలా కావాలి?">How do you want it?</legend>
+      <label><input type="radio" name="how" value="courier" checked><span data-te="కొరియర్‌లో పంపండి">Send by courier</span></label>
+      <label><input type="radio" name="how" value="collect"><span data-te="దుకాణంలో తీసుకుంటాను">Collect from the shop</span></label></fieldset>
+    <div class="pickup" id="pickup" hidden><p><b data-shop="address">Old Market, Mandi Bazaar, Kadapa, Andhra Pradesh 516001</b> <a class="link" data-shop="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Mandi+Bazaar+Old+Market+Kadapa+516001" data-te="గూగుల్ మ్యాప్స్‌లో చూడండి">Open in Google Maps</a></p><p data-te="మేము వాట్సాప్‌లో ఖాయం చేశాక రండి.">Come after we confirm it on WhatsApp.</p></div>
     <label><span data-te="పేరు">Name</span><input name="name" autocomplete="name" maxlength="60"></label>
     <label><span data-te="ఫోన్ నంబర్">Phone number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14"></label>
+    <div class="where" id="where">
+    <div id="town-box" hidden><label><span data-te="మీ ఊరు (కొరియర్ ఖర్చు చూడటానికి)">Your town, to see the courier cost</span><select name="town"></select></label><p class="t-small" id="town-note" role="status"></p></div>
     <label><span data-te="చిరునామా">Address</span><textarea name="address" rows="3" autocomplete="street-address" maxlength="300"></textarea></label>
     <label><span data-te="పిన్ కోడ్">PIN code</span><input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6"></label>
+    </div>
     <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="error" id="details-error" role="alert"></p>
     <button class="btn btn-wa wide" type="submit"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#whatsapp-logo-fill"/></svg><span data-te="వాట్సాప్‌లో ఆర్డర్ పంపండి">Send order on WhatsApp</span></button>
-    <p class="t-small" data-te="ఇప్పుడు డబ్బు కట్టనవసరం లేదు. బస్తాలు పంపడానికి మాత్రమే మీ ఆర్డర్, చిరునామా మా దగ్గర ఉంచుకుంటాము. &lt;a href=&quot;/policies#privacy&quot;&gt;మీ వివరాల గురించి&lt;/a&gt;">Nothing to pay now. We keep your order and address only to send your bags. <a href="/policies#privacy">About your&nbsp;details</a></p>
+    <p class="t-small" data-te="ఇప్పుడు డబ్బు కట్టనవసరం లేదు. బస్తాలు పంపడానికి మాత్రమే మీ ఆర్డర్, వివరాలు మా దగ్గర ఉంచుకుంటాము. &lt;a href=&quot;/policies#privacy&quot;&gt;మీ వివరాల గురించి&lt;/a&gt;">Nothing to pay now. We keep your order and details only to get your bags to you. <a href="/policies#privacy">About your&nbsp;details</a></p>
   </form>
+  <section class="safe" id="safe" aria-labelledby="safe-h" hidden><h3 class="t-h3" id="safe-h" data-te="జాగ్రత్తగా డబ్బు కట్టండి">Pay safely</h3><ul class="ticks" id="safe-list"></ul><p class="papers" data-shop="gst" hidden></p></section>
 </dialog>
 <section class="bought" id="bought" aria-labelledby="bought-q" hidden>
   <div id="bought-ask"><h2 class="t-h3" id="bought-q"></h2><p data-te="మీ సమాధానంతో బస్తాల లెక్క సరిగ్గా ఉంటుంది.">Your answer keeps our bag count right.</p>

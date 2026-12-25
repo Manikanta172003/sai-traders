@@ -32,7 +32,9 @@ export function setLang(l) { lang = l; store.set("lang", l); applyLang(); }
 /* ---------- shop details ---------- */
 export let shop = null;
 const mins = s => { const [h, m] = s.split(":"); return h * 60 + +m; };
-export const clock = s => { const m = mins(s), h = Math.floor(m / 60), r = m % 60; return `${h % 12 || 12}${r ? ":" + String(r).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`; };
+const PARTS = [[4, "తెల్లవారుజామున"], [5, "ఉదయం"], [12, "మధ్యాహ్నం"], [16, "సాయంత్రం"], [19, "రాత్రి"]]; // how the hours are said in Telugu
+export const clock = s => { const m = mins(s), h = Math.floor(m / 60), r = m % 60, n = `${h % 12 || 12}${r ? ":" + String(r).padStart(2, "0") : ""}`; return t(`${n} ${h < 12 ? "AM" : "PM"}`, `${PARTS.findLast(p => h >= p[0])?.[1] || "రాత్రి"} ${n}`); };
+export const hoursText = () => shop.hours.map(h => t(`${clock(h[0])} to ${clock(h[1])}`, `${clock(h[0])} నుండి ${clock(h[1])} వరకు`).replace(/ (AM|PM)/g, "\u00a0$1")).join(t(" and ", ", "));
 // Opening state in Indian time, whatever clock the visitor's phone uses
 export function openState(s = shop, now = new Date()) {
   const ist = new Date(now.getTime() + 330 * 60000), day = ist.getUTCDay(), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
@@ -64,7 +66,12 @@ function applyShop() {
   put("map", a => { a.href = shop.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Mandi Bazaar, Old Market, Kadapa, Andhra Pradesh 516001"); });
   put("hours", el => { el.innerHTML = shop.hours.map(h => `<span>${t(`${clock(h[0])} to ${clock(h[1])}`, `${clock(h[0])} నుండి ${clock(h[1])} వరకు`)}</span>`).join("") + (shop.closedDays.length ? `<span>${t("Closed on ", "సెలవు: ")}${shop.closedDays.map(d => t(...DAYS[d])).join(", ")}</span>` : `<span>${t("Open every day", "ప్రతి రోజూ తెరిచి ఉంటుంది")}</span>`); });
   put("open", el => { el.textContent = openText(); el.classList.toggle("is-open", openState().open); });
-  put("gst", el => { el.hidden = !shop.gst; el.textContent = `GSTIN ${shop.gst}`; });
+  const papers = [shop.legalName && [t("Registered name", "నమోదైన పేరు"), shop.legalName], shop.gst && [t("GST number", "GST నంబర్"), shop.gst], shop.fssai && [t("FSSAI licence", "FSSAI లైసెన్స్"), shop.fssai]].filter(Boolean);
+  put("papers", el => { el.hidden = !papers.length; }); // nothing is shown until the owner has filled a number in
+  put("gst", el => { el.hidden = !papers.length; el.innerHTML = papers.map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join(""); });
+  put("gst-check", a => { a.hidden = !shop.gst; });
+  put("care", el => { el.hidden = !shop.care; el.textContent = t(`Ask for ${shop.care}, who looks after complaints.`, `ఫిర్యాదులు చూసేది: ${shop.care}.`); });
+  put("courier", el => { el.hidden = !(shop.courierOn && shop.courier?.length); });
   const n = t(shop.notice, shop.noticeTe);
   put("notice", el => { el.hidden = !n; el.textContent = n; });
 }

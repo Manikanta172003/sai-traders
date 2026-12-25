@@ -1,5 +1,5 @@
 // The shop page: items, cart, WhatsApp order, "did you buy it?", bag calculator
-import {$, $$, esc, rupee, icon, store, niceKg, phoneText, waLink, t, isTe, onLang, shop, loadCatalog} from "/js/base.js";
+import {$, $$, esc, rupee, icon, store, niceKg, phoneText, waLink, t, isTe, onLang, shop, loadCatalog, hoursText, openState} from "/js/base.js";
 import {ABOUT} from "/js/about.js";
 
 const MAX = 200, BULK = 5, FEW = 5, HOUR = 3600e3;
@@ -8,12 +8,12 @@ const byId = id => items.find(p => p.id === id);
 const most = p => Math.min(MAX, p.left ?? MAX); // "left" comes only for items that are running low
 const few = p => p.stock && p.left <= FEW ? `<p class="few">${p.left === 1 ? t("Only 1 bag left", "ఒక్క బస్తానే ఉంది") : t(`Only ${p.left} bags left`, `${p.left} బస్తాలే ఉన్నాయి`)}</p>` : "";
 const nm = p => t(p.name, p.nameTe), sub = p => isTe() ? p.name : p.nameTe;
-// Whole percent, rounded down so a saving is never overstated
-export const saving = p => p.price && p.online > p.price ? {rs: p.online - p.price, pct: Math.floor((p.online - p.price) / p.online * 100)} : null;
+// Whole percent, rounded down so a saving is never overstated. While the prices are samples there is nothing real to compare, so none is shown.
+export const saving = p => !shop?.samplePrices && p.price && p.online > p.price ? {rs: p.online - p.price, pct: Math.floor((p.online - p.price) / p.online * 100)} : null;
 
 /* ---------- prices ---------- */
 function priceHtml(p) {
-  if (!p.price) return `<p class="price ask">${t("Ask for today's price", "ఈ రోజు ధర అడగండి")}</p>`;
+  if (!p.price) return `<a class="ask" href="${esc(waLink(shop?.whatsapp || "9440074215", t(`Hello Sai Traders, what is today's price of ${p.name}, ${niceKg(p.kg)} kg bag?`, `నమస్తే సాయి ట్రేడర్స్, ${p.nameTe || p.name} ${niceKg(p.kg)} కిలోల బస్తా ఈ రోజు ధర ఎంత?`)))}" target="_blank" rel="noopener">${icon("whatsapp-logo-fill")}<span>${t("Ask for today's price", "ఈ రోజు ధర అడగండి")}</span></a>`;
   const s = saving(p);
   return `<p class="price"><b>${rupee(p.price)}</b>${s ? ` <s><span class="vh">${t("Online price", "ఆన్‌లైన్ ధర")} </span>${rupee(p.online)}</s>` : ""}</p>
     <p class="under">${rupee(Math.round(p.price / p.kg * 10) / 10)} ${t("a kg", "కిలోకు")}${s && s.pct ? `<span class="save">${t(`${s.pct}% less than online`, `ఆన్‌లైన్ కంటే ${s.pct}% తక్కువ`)}</span>` : ""}</p>`;
@@ -23,7 +23,7 @@ function buyHtml(p) {
   if (!p.stock) return `<button class="btn btn-line wide" type="button" disabled>${t("Out of stock", "ప్రస్తుతం లేదు")}</button>`;
   const n = cart[p.id];
   return n ? `<span class="stepper" data-id="${p.id}" role="group">${stepper(n, t(`Bags of ${p.name}`, `${p.nameTe || p.name} బస్తాలు`))}</span>`
-    : `<button class="btn btn-main wide" type="button" data-add="${p.id}"><span class="vh">${esc(nm(p))}: </span>${t("Add bag", "బస్తా జోడించు")}</button>`;
+    : `<button class="btn btn-main wide" type="button" data-add="${p.id}"><span class="vh">${esc(nm(p))}: </span>${t("Add bag", "బస్తా కావాలి")}</button>`;
 }
 
 /* ---------- list ---------- */
@@ -44,7 +44,15 @@ function drawGrid() {
     ${priceHtml(p)}${few(p)}<div class="buy" data-buy="${p.id}">${buyHtml(p)}</div></li>`).join("")
     || `<li class="none">${t("The list could not be loaded. Call or message us and we will tell you today's prices.", "జాబితా రాలేదు. కాల్ చేయండి లేదా మెసేజ్ పంపండి, ఈ రోజు ధరలు చెప్తాము.")}</li>`;
 }
+function drawSafe() {
+  const two = (shop?.phones || []).map(p => phoneText(p).replace(" ", "\u00a0"));
+  $("#safe-list").innerHTML = [t("Pay only after we confirm your order on WhatsApp.", "వాట్సాప్‌లో మేము ఆర్డర్ ఖాయం చేశాకే డబ్బు కట్టండి."),
+    two.length && t(`Our UPI details come only from ${two.join(" or ")}.`, `మా UPI వివరాలు ${two.join(" లేదా ")} నుండి మాత్రమే వస్తాయి.`),
+    shop?.upiName && t(`The name on your UPI app must be <b>${esc(shop.upiName)}</b>.`, `మీ UPI యాప్‌లో పేరు <b>${esc(shop.upiName)}</b> అని కనిపించాలి.`),
+    t("We never ask for your UPI PIN or an OTP.", "మీ UPI పిన్, OTP మేము ఎప్పుడూ అడగము.")].filter(Boolean).map(x => `<li>${icon("check-bold")}<span>${x}</span></li>`).join("");
+}
 function drawNotes() {
+  drawSafe();
   $("#sample-note").hidden = !shop?.samplePrices;
   const at = shop?.pricesAt && new Date(shop.pricesAt);
   $("#fresh").textContent = at && !shop.samplePrices ? t("Prices changed on ", "ధరలు మార్చిన తేదీ: ") + at.toLocaleDateString(isTe() ? "te-IN-u-nu-latn" : "en-IN", {day: "numeric", month: "long", timeZone: "Asia/Kolkata"}) + "." : "";
@@ -73,6 +81,10 @@ $$("dialog").forEach(d => {
 });
 
 /* ---------- cart ---------- */
+let how = store.get("how", "courier"), town = store.get("town", "");
+const towns = () => shop?.courierOn && shop.courier || [];
+// What the courier may cost for these bags: only for a town on our list, and not for bulk, which is arranged separately
+const estimate = T => { const c = how === "courier" && T.bags < BULK && towns().find(x => x.place === town); return c ? {...c, rs: c.rs * T.bags, name: t(c.place, c.placeTe)} : null; };
 const lines = () => Object.entries(cart).map(([id, n]) => ({p: byId(id), n})).filter(l => l.p && l.p.stock);
 function totals() {
   const l = lines();
@@ -99,20 +111,24 @@ function drawCart() {
   $$("[data-cart-n]").forEach(el => { el.hidden = !T.bags; el.textContent = T.bags; });
   $("#bar").hidden = !T.bags; document.body.classList.toggle("has-bar", !!T.bags);
   $("#bar-text").innerHTML = `<b>${bagWord(T.bags)}</b>${money}`;
-  $("#details").hidden = !T.bags || sent; drawChat(T);
+  $("#quick").hidden = !!T.bags; $("#safe").hidden = !T.bags;
+  $("#details").hidden = !T.bags || sent; drawHow(T); drawAgain(); drawChat(T);
   if (sent) {
     $("#cart-in").innerHTML = `<div class="sent"><p class="t-lead">${t("WhatsApp is open with your order typed in. Press send there to reach us.", "మీ ఆర్డర్‌తో వాట్సాప్ తెరుచుకుంది. అక్కడ సెండ్ నొక్కితే మాకు అందుతుంది.")}</p><p>${t(`Your order number is <b>${order.code}</b>.`, `మీ ఆర్డర్ నంబర్ <b>${order.code}</b>.`)}</p>
+      <p>${shop ? t(`We reply during shop hours, ${hoursText()}.`, `పని వేళల్లో జవాబిస్తాము: ${hoursText()}.`) + (openState().open ? "" : " " + t("The shop is closed now, so the reply can take a little time.", "ఇప్పుడు దుకాణం మూసి ఉంది, జవాబుకు కొంచెం సమయం పట్టవచ్చు.")) : ""}</p>
       <a class="btn btn-wa wide" href="${esc(orderLink())}" target="_blank" rel="noopener">${icon("whatsapp-logo-fill")}${t("Open WhatsApp again", "మళ్ళీ వాట్సాప్ తెరవండి")}</a>
       <button class="btn btn-line wide" type="button" data-clear>${t("I sent it, clear this order", "పంపాను, ఈ ఆర్డర్ తీసేయండి")}</button></div>`; return;
   }
-  if (!T.bags) { $("#cart-in").innerHTML = `<div class="sent"><p class="t-lead">${t("No bags added yet.", "ఇంకా బస్తాలు జోడించలేదు.")}</p><button class="btn btn-main wide" type="button" data-close>${t("Choose rice", "బియ్యం ఎంచుకోండి")}</button></div>`; return; }
+  if (!T.bags) { $("#cart-in").innerHTML = `<div class="sent"><p class="t-lead">${t("No bags added yet.", "ఇంకా బస్తాలు ఎంచుకోలేదు.")}</p><button class="btn btn-main wide" type="button" data-close>${t("Choose rice", "బియ్యం ఎంచుకోండి")}</button></div>`; return; }
+  const est = estimate(T), collect = how === "collect";
   $("#cart-in").innerHTML = `<ul class="lines">${T.l.map(({p, n}) => `<li data-line="${p.id}"><img class="${drawn(p.photos[0]) ? "drawn" : ""}" src="${esc(small(p.photos[0]))}" alt="" width="64" height="77">
       <div><b>${esc(nm(p))}</b><span>${p.price ? `${rupee(p.price)} ${t("a bag", "బస్తాకు")}` : t("Price on WhatsApp", "ధర వాట్సాప్‌లో")}</span>
       <span class="stepper" data-id="${p.id}" role="group">${stepper(n, t(`Bags of ${p.name}`, `${p.nameTe || p.name} బస్తాలు`))}</span></div>
       <strong>${p.price ? rupee(p.price * n) : ""}</strong></li>`).join("")}</ul>
     <dl class="sum"><div><dt>${t("Total weight", "మొత్తం బరువు")}</dt><dd>${niceKg(T.kg)} ${t("kg", "కిలోలు")}</dd></div>
-      <div><dt>${t("Courier", "కొరియర్")}</dt><dd>${t("Told on WhatsApp", "వాట్సాప్‌లో చెప్తాము")}</dd></div>
-      <div class="big"><dt>${t("Price of bags", "బస్తాల ధర")}</dt><dd>${money || t("On WhatsApp", "వాట్సాప్‌లో")}${money && T.ask ? ` + ${t("items to be priced", "ధర చెప్పాల్సినవి")}` : ""}</dd></div></dl>
+      <div><dt>${t("Courier", "కొరియర్")}</dt><dd>${collect ? t("None, you collect it", "లేదు, మీరే తీసుకుంటారు") : est ? t(`About ${rupee(est.rs)} to ${est.name}`, `${est.name}: సుమారు ${rupee(est.rs)}`) : t("Told on WhatsApp", "వాట్సాప్‌లో చెప్తాము")}</dd></div>
+      <div class="big"><dt>${t("Price of bags", "బస్తాల ధర")}</dt><dd>${money || t("On WhatsApp", "వాట్సాప్‌లో")}${money && T.ask ? ` + ${t("items to be priced", "ధర చెప్పాల్సినవి")}` : ""}</dd></div>
+      ${est && money && !T.ask ? `<div><dt>${t("With courier", "కొరియర్‌తో కలిపి")}</dt><dd>${t(`About ${rupee(T.rs + est.rs)}`, `సుమారు ${rupee(T.rs + est.rs)}`)}</dd></div>` : ""}</dl>
     ${T.bags >= BULK ? `<p class="notice">${t("For bulk orders we take an advance and arrange delivery with you on WhatsApp.", "ఎక్కువ బస్తాలకు అడ్వాన్స్ తీసుకుని, డెలివరీ గురించి వాట్సాప్‌లో మాట్లాడతాము.")}</p>` : ""}`;
 }
 
@@ -131,41 +147,65 @@ async function saveCopy(d, again) {
   } catch { /* no internet for a moment */ }
 }
 const form = $("#details"), F = ["name", "phone", "address", "pin"];
+// Collecting needs only a name and a phone number. The courier also needs the address.
+function drawHow(T = totals()) {
+  const collect = how === "collect", list = towns(), sel = form.elements.town, est = estimate(T), bulk = T.bags >= BULK;
+  form.elements.how.value = how; $("#where").hidden = collect; $("#pickup").hidden = !collect; $("#town-box").hidden = !list.length || bulk;
+  if (list.length) { sel.innerHTML = `<option value="">${t("Choose your town", "మీ ఊరు ఎంచుకోండి")}</option>${list.map(c => `<option value="${esc(c.place)}">${esc(t(c.place, c.placeTe))}</option>`).join("")}<option value="+">${t("Another town", "వేరే ఊరు")}</option>`; sel.value = town; if (sel.selectedIndex < 0) sel.value = ""; }
+  $("#town-note").textContent = est ? t(`About ${rupee(est.rs)} by RTC bus parcel, before GST and insurance. Courier to your door can cost more. We tell you the exact cost before you pay.`, `RTC బస్ పార్శిల్‌లో సుమారు ${rupee(est.rs)}, GST, ఇన్సూరెన్స్ వేరు. ఇంటి వరకు కొరియర్‌కు ఎక్కువ అవ్వవచ్చు. డబ్బు కట్టే ముందే ఖచ్చితమైన ఖర్చు చెప్తాము.`)
+    : town === "+" ? t("We check your PIN code and tell you the cost on WhatsApp before you pay.", "మీ పిన్ కోడ్ చూసి, డబ్బు కట్టే ముందే ఖర్చు వాట్సాప్‌లో చెప్తాము.") : "";
+}
 function message(T = totals(), d = store.get("details", {})) {
-  const line = "━━━━━━━━━━";
-  return ["*New order, Sai Traders*", `Order number: ${order.code}`, line,
-    ...T.l.flatMap(({p, n}, i) => [`*${i + 1}. ${p.name}*${p.nameTe ? ` (${p.nameTe})` : ""}`, `• ${n} ${n === 1 ? "bag" : "bags"} x ${niceKg(p.kg)} kg`, `• ${p.price ? `${rupee(p.price)} each = ${rupee(p.price * n)}` : "Please tell me the price"}`, ""]),
-    line, `*Bags: ${T.bags}* (${niceKg(T.kg)} kg)`, T.rs ? `*Price of bags: ${rupee(T.rs)}*${T.ask ? " + items to be priced" : ""}` : "*Price: please tell me*", "_Courier charge is extra_", "",
-    "*Send to*", d.name, d.phone, d.address, `PIN ${d.pin}`, "", "Please confirm the price, courier charge and UPI details."].join("\n");
+  const line = "━━━━━━━━━━", collect = how === "collect", est = estimate(T);
+  return [t("*New order, Sai Traders*", "*కొత్త ఆర్డర్, సాయి ట్రేడర్స్*"), `${t("Order number", "ఆర్డర్ నంబర్")}: ${order.code}`, line,
+    ...T.l.flatMap(({p, n}, i) => [`*${i + 1}. ${nm(p)}*${sub(p) ? ` (${sub(p)})` : ""}`, `• ${bagWord(n)} x ${niceKg(p.kg)} ${t("kg", "కిలోలు")}`, `• ${p.price ? `${t(`${rupee(p.price)} each`, `ఒక్కోటి ${rupee(p.price)}`)} = ${rupee(p.price * n)}` : t("Please tell me the price", "ధర చెప్పండి")}`, ""]),
+    line, `*${t("Bags", "బస్తాలు")}: ${T.bags}* (${niceKg(T.kg)} ${t("kg", "కిలోలు")})`, T.rs ? `*${t("Price of bags", "బస్తాల ధర")}: ${rupee(T.rs)}*${T.ask ? ` + ${t("items to be priced", "ధర చెప్పాల్సినవి")}` : ""}` : t("*Price: please tell me*", "*ధర: చెప్పండి*"),
+    ...(collect ? ["", t("*I will collect it from the shop*", "*దుకాణానికి వచ్చి తీసుకుంటాను*"), d.name, d.phone, "", t("Please confirm the price, UPI details and when I can come.", "ధర, UPI వివరాలు, ఎప్పుడు రావచ్చో చెప్పండి.")]
+      : [est ? t(`_Courier estimate shown: about ${rupee(est.rs)} to ${est.name}_`, `_వెబ్‌సైట్‌లో చూపిన కొరియర్ అంచనా: సుమారు ${rupee(est.rs)} (${est.name})_`) : t("_Courier charge is extra_", "_కొరియర్ ఖర్చు వేరు_"), "",
+        t("*Send to*", "*పంపాల్సిన చిరునామా*"), d.name, d.phone, d.address, `PIN ${d.pin}`, "", t("Please confirm the price, courier charge and UPI details.", "ధర, కొరియర్ ఖర్చు, UPI వివరాలు చెప్పండి.")])].join("\n");
 }
 // The same message, shown beside the three steps: the visitor's own order, or an example while it is empty
 function drawChat(T) {
   if (!items.length) return;
   const own = T.bags > 0, p = items.find(x => x.price && x.stock), saved = store.get("details", {});
   if (!own && !p) { $(".chat").hidden = true; return; }
-  const d = {name: saved.name || "Your name", phone: saved.phone || "Your phone number", address: saved.address || "Your address", pin: saved.pin || "code"};
-  $(".chat").hidden = false;
+  const d = {name: saved.name || t("Your name", "మీ పేరు"), phone: saved.phone || t("Your phone number", "మీ ఫోన్ నంబర్"), address: saved.address || t("Your address", "మీ చిరునామా"), pin: saved.pin || t("code", "కోడ్")};
+  $(".chat").hidden = false; $("#bubble").lang = isTe() ? "te" : "en";
   $("#chat-cap").textContent = own ? t("Your order so far. This is what opens in WhatsApp.", "ఇప్పటి వరకు మీ ఆర్డర్. వాట్సాప్‌లో ఇదే తెరుచుకుంటుంది.") : t("Example of the message that opens in WhatsApp", "వాట్సాప్‌లో తెరుచుకునే మెసేజ్ ఇలా ఉంటుంది (ఉదాహరణ)");
   $("#bubble").innerHTML = esc(message(own ? T : {l: [{p, n: 1}], bags: 1, kg: p.kg, rs: p.price, ask: false}, d)).replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/_([^_\n]+)_/g, "$1");
 }
 const orderLink = () => waLink(shop?.whatsapp || "9440074215", message());
 F.forEach(k => { form.elements[k].value = store.get("details", {})[k] || ""; });
 form.addEventListener("input", e => { e.target.removeAttribute("aria-invalid"); $("#details-error").textContent = ""; store.set("details", Object.fromEntries(F.map(k => [k, form.elements[k].value]))); });
+form.addEventListener("change", e => {
+  if (e.target.name === "how") { how = form.elements.how.value; store.set("how", how); } else if (e.target.name === "town") { town = e.target.value; store.set("town", town); } else return;
+  sent = false; drawCart();
+});
 form.addEventListener("submit", e => {
   e.preventDefault();
   const v = Object.fromEntries(F.map(k => [k, form.elements[k].value.replace(/[ \t]+/g, " ").trim()]));
   v.phone = v.phone.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "");
   const bad = !v.name ? ["name", t("Enter your name.", "మీ పేరు రాయండి.")]
     : !/^[6-9]\d{9}$/.test(v.phone) ? ["phone", t("Enter a 10 digit mobile number.", "10 అంకెల మొబైల్ నంబర్ రాయండి.")]
+    : how === "collect" ? null
     : v.address.length < 8 ? ["address", t("Enter your full address: house, street and town.", "పూర్తి చిరునామా రాయండి: ఇంటి నంబర్, వీధి, ఊరు.")]
     : !/^[1-9]\d{5}$/.test(v.pin) ? ["pin", t("Enter the 6 digit PIN code.", "6 అంకెల పిన్ కోడ్ రాయండి.")] : null;
   if (bad) { $("#details-error").textContent = bad[1]; const f = form.elements[bad[0]]; f.setAttribute("aria-invalid", "true"); f.focus(); return; }
   store.set("details", v);
   if (order.at && Date.now() - order.at > HOUR) order = newOrder(); // the same cart sent again later is a new order
   order.at ??= Date.now(); asks = [...asks.filter(a => a.key !== order.key), order].slice(-5); keepOrder();
-  window.open(orderLink(), "_blank", "noopener"); saveCopy(v);
+  window.open(orderLink(), "_blank", "noopener"); saveCopy({...v, how, town});
+  store.set("last", {items: Object.fromEntries(lines().map(l => [l.p.id, l.n]))}); // for "Order again", kept only on this phone
   sent = true; drawCart(); $("#cart").scrollTop = 0;
 });
+
+/* ---------- order again: the last order, at today's price ---------- */
+function lastLines() { const l = store.get("last", null)?.items || {}; return Object.entries(l).map(([id, n]) => ({p: byId(id), n: Math.floor(n)})).filter(x => x.p?.stock && x.n > 0).map(x => ({...x, n: Math.min(x.n, most(x.p))})); }
+function drawAgain() {
+  const l = lastLines(), show = l.length > 0 && !totals().bags, rs = l.reduce((a, x) => a + x.n * (x.p.price || 0), 0), ask = l.some(x => !x.p.price);
+  $("#again").hidden = !show; if (!show) return;
+  $("#again-list").textContent = l.map(x => t(`${bagWord(x.n)} of ${nm(x.p)}`, `${nm(x.p)} ${bagWord(x.n)}`)).join(", ") + (ask ? "." : t(`, ${rupee(rs)} today.`, `, ఈ రోజు ${rupee(rs)}.`));
+}
 
 /* ---------- one hour later: did you buy the rice? ---------- */
 const box = $("#bought"); let asking = null;
@@ -199,6 +239,8 @@ document.addEventListener("click", e => {
   else if (b = q("[data-shot]")) { shot = +b.dataset.shot; drawItem(); $(`[data-shot="${shot}"]`).focus(); }
   else if (b = q("[data-type]")) { filter = b.dataset.type; drawChips(); drawGrid(); $(`[data-type="${CSS.escape(filter)}"]`)?.focus(); }
   else if (q("[data-open-cart]")) { sent = false; drawCart(); show($("#cart")); }
+  else if (q("[data-again]")) { cart = Object.fromEntries(lastLines().map(x => [x.p.id, x.n])); store.set("cart", cart); sent = false; drawGrid(); drawCart(); show($("#cart")); $("#cart").scrollTop = 0; }
+  else if (q("[data-forget]")) { store.set("last", null); drawAgain(); toast(t("Your last order is removed from this phone", "మీ పాత ఆర్డర్ ఈ ఫోన్ నుండి తీసేశాము")); }
   else if (q("[data-clear]")) { cart = {}; store.set("cart", cart); sent = false; order = newOrder(); keepOrder(); drawGrid(); drawCart(); $("#cart").close(); }
   else if (b = q("[data-play]")) b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.play}?autoplay=1" title="${esc(b.dataset.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
 });
@@ -222,6 +264,9 @@ $("#calc").addEventListener("click", e => { const b = e.target.closest("[data-c]
 const tag = $("[data-words]");
 function splitWords() { let i = 0; tag.setAttribute("aria-label", tag.textContent); tag.innerHTML = tag.textContent.split(/\s+/).map(w => `<span aria-hidden="true" style="--i:${i++}">${esc(w)}</span>`).join(" "); }
 new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { tag.classList.add("lit"); o.disconnect(); } }, {threshold: .7}).observe(tag);
+
+/* ---------- call and WhatsApp bar: comes up once the opening, which has its own call button, has gone by ---------- */
+new IntersectionObserver(([e]) => document.body.classList.toggle("past", !e.isIntersecting && e.boundingClientRect.bottom < innerHeight / 2)).observe($(".hero-text"));
 
 /* ---------- gallery, videos, reviews: only when there is something real ---------- */
 function drawMedia() {

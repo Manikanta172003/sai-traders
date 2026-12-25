@@ -19,7 +19,7 @@ for (const box of $$("[data-film]")) {
   add(box, () => {
     if (slowNet) return;
     if (!film) {
-      film = Object.assign(document.createElement("video"), {muted: true, loop: true, playsInline: true, src: innerWidth < 600 && box.dataset.filmSmall || box.dataset.film});
+      film = Object.assign(document.createElement("video"), {muted: true, loop: true, playsInline: true, src: matchMedia("(max-width: 599px), (max-device-width: 599px)").matches && box.dataset.filmSmall || box.dataset.film});
       film.setAttribute("aria-hidden", "true"); film.tabIndex = -1;
       film.addEventListener("playing", () => film.classList.add("on"), {once: true}); box.append(film);
     }

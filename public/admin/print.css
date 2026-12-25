@@ -1,0 +1,16 @@
+/* Bill and courier label. Everything in .tools stays on the screen and is never printed. */
+.tools{background:#fff;border-bottom:1px solid var(--line)}.tools-in{max-width:794px;margin:0 auto;padding:24px var(--edge);display:grid;gap:16px}.tools p{color:var(--soft)}
+.tools .two{align-items:start}
+#paper{max-width:794px;margin:24px auto;padding:0 var(--edge);display:grid;gap:24px}
+.sheet-a4,.tag-a5{background:#fff;color:#000;border:1px solid var(--line);padding:32px}
+.b-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-bottom:3px solid #000;padding-bottom:16px}.b-head img{width:56px;height:56px}.b-shop{display:flex;gap:16px}.b-shop b{font-size:28px;line-height:1.1;font-weight:800;font-stretch:84%}.b-shop p,.b-head dl{font-size:14px;line-height:1.5}
+.b-head dl div{display:flex;justify-content:space-between;gap:16px}.b-head dd{font-weight:700}.b-title{font-size:24px;font-weight:800;line-height:1.2}
+.b-to{padding:16px 0;line-height:1.5}.b-to span{display:block;font-size:14px}
+.sheet-a4 table{width:100%;border-collapse:collapse;font-size:15px}.sheet-a4 :is(th,td){padding:8px 6px;border-bottom:1px solid #999;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}.sheet-a4 th{border-bottom:2px solid #000}.sheet-a4 :is(th,td):first-child{text-align:left}.sheet-a4 td small{display:block;color:#333;font-size:13px}
+.sheet-a4 tfoot td{border:0;padding:4px 6px}.sheet-a4 tfoot .all td{border-top:2px solid #000;font-size:20px;font-weight:800;padding-top:8px}
+.b-foot{margin-top:24px;padding-top:12px;border-top:1px solid #999;font-size:14px;line-height:1.5}
+.tag-a5{display:grid;gap:16px;border:3px solid #000}.tag-a5 .to{font-size:24px;line-height:1.35}.tag-a5 .to b{font-size:32px;line-height:1.2;display:block}.tag-a5 .pin{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:.06em}.tag-a5 .from{border-top:2px solid #000;padding-top:12px;font-size:16px;line-height:1.45}.tag-a5 .which{display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:700;border-bottom:2px solid #000;padding-bottom:12px}
+@media(max-width:599px){.sheet-a4,.tag-a5{padding:16px}.b-head{flex-direction:column;gap:12px}.b-head dl{width:100%}.tag-a5 .to{font-size:20px}.tag-a5 .to b{font-size:26px}}
+@page{size:A4;margin:12mm}
+@media print{html{zoom:1!important}body{background:#fff}.tools{display:none}#paper{max-width:none;margin:0;padding:0;display:block}.sheet-a4{border:0;padding:0}.b-head{flex-direction:row}.b-head dl{width:auto}.tag-a5{padding:8mm;margin-bottom:8mm;break-inside:avoid;min-height:120mm;align-content:space-between}
+  .tag-a5:nth-child(2n){break-after:page}.tag-a5:last-child{break-after:auto}}

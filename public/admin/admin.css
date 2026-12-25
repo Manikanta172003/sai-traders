@@ -1,9 +1,9 @@
 /* Owner page: extra styles on top of site.css */
 body{background:var(--husk)}
-.login{min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--pasupu)}
+.login{min-height:calc(100*var(--dvh));display:grid;place-items:center;padding:16px;background:var(--pasupu)}
 .login-card{background:#fff;border-radius:16px;padding:32px;width:min(100%,400px);display:grid;gap:16px}.login-card .logo b{font-size:30px}
 .sm{min-height:44px;padding:8px 16px;font-size:16px}.btn-line.sm{padding:6px 14px}.danger{color:#B3001B}
-.top{display:flex;align-items:center;gap:8px;padding:12px var(--edge);background:#fff}.top .logo i{color:var(--soft);font-size:12px;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+.top{display:flex;align-items:center;gap:8px;padding:12px var(--edge);background:#fff}.top .logo i{color:var(--soft);font-size:12px;max-width:calc(34*var(--vw));overflow:hidden;text-overflow:ellipsis}
 .tabs{position:sticky;top:0;z-index:20;display:flex;gap:24px;padding:0 var(--edge);background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;min-height:48px;font-weight:600;border-bottom:3px solid transparent;color:var(--soft)}.tabs [aria-selected=true]{color:var(--deep);border-color:var(--kumkuma)}
 .count{display:inline-block;margin-left:8px;min-width:24px;padding:0 8px;border-radius:12px;background:var(--kumkuma);color:#fff;font-size:14px}
@@ -25,14 +25,14 @@ body{background:var(--husk)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.tiles li{background:#fff;border-radius:12px;overflow:hidden}.tiles :is(img,video){width:100%;height:200px;object-fit:cover;background:var(--deep)}.tiles li>div{padding:12px;display:grid;gap:12px}.tiles input{width:100%;min-height:44px;padding:8px 12px;border:2px solid #A58A91;border-radius:8px}.tiles label{font-weight:600;font-size:14px}.tiles .empty{padding:16px;grid-column:1/-1}
 .linkbox{background:#fff;border-radius:8px;padding:12px 16px;overflow-wrap:anywhere;font-weight:600;color:var(--deep)!important}
 .rev{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.rev>div:first-child{flex:1 1 260px}.rev .stars{display:inline-flex;vertical-align:-3px}.rev .stars .ic{width:16px;height:16px}.manual summary{padding:16px 0;font-weight:700;cursor:pointer}
-.edit,.adjust{padding:24px}@media(min-width:768px){.edit{width:min(760px,92vw);padding:32px}.adjust{width:min(480px,92vw)}}
+.edit,.adjust{padding:24px}@media(min-width:768px){.edit{width:min(760px,calc(92*var(--vw)));padding:32px}.adjust{width:min(480px,calc(92*var(--vw)))}}
 .see{background:var(--husk);border-radius:8px;padding:12px 16px;font-weight:600}.see s{color:var(--soft);font-weight:400}.see em{font-style:normal;color:var(--leaf)}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}.pics li{background:var(--husk);border-radius:8px;overflow:hidden;display:grid}.pics img{width:100%;aspect-ratio:5/6;object-fit:cover}.pics button{min-height:44px;font-size:14px;font-weight:600;border-top:1px solid var(--line)}.pics b{font-size:14px;text-align:center;padding:12px 0;border-top:1px solid var(--line);color:var(--leaf)}
 .lbl{font-weight:600}.bags{display:flex;gap:8px;flex-wrap:wrap}.bags button{width:64px;background:var(--husk);border-radius:8px;padding:4px;border:2px solid transparent}.bags [aria-pressed=true]{border-color:var(--kumkuma)}
 .ed-btns{position:sticky;bottom:-24px;display:flex;gap:12px;justify-content:flex-end;background:#fff;padding:12px 0;margin-bottom:-12px}
 #stage{width:min(100%,300px);aspect-ratio:5/6;margin:0 auto;border:2px solid var(--line);border-radius:8px;cursor:grab;touch-action:none;background:#fff}#stage:active{cursor:grabbing}input[type=range]{accent-color:var(--kumkuma);padding:0!important;border:0!important}
 .bar-up{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar-up i{display:block;height:100%;width:0;background:var(--kumkuma)}
-.toast{z-index:99}.toast.bad{background:#8A0018;white-space:normal;width:min(90vw,440px);text-align:center}
+.toast{z-index:99}.toast.bad{background:#8A0018;white-space:normal;width:min(calc(90*var(--vw)),440px);text-align:center}
 /* bags left, orders, automatic Telugu */
 .prices{grid-template-columns:repeat(3,1fr)}.prices .held{grid-column:1/-1;font-size:14px;color:var(--soft);margin-top:-8px}.prices .held:empty{display:none}
 @media(min-width:900px){.item{grid-template-columns:64px minmax(160px,1fr) 340px auto}}@media(min-width:1180px){.item{grid-template-columns:64px minmax(140px,1fr) 312px 396px}}
@@ -44,3 +44,10 @@ body{background:var(--husk)}
 .order-lines li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.order-sum{border-top:2px solid var(--deep);padding-top:8px;text-align:right}.order-sum b{font-size:20px}
 .sale address{font-style:normal;overflow-wrap:anywhere}.sale address a{white-space:nowrap}
 .left-list{background:#fff;border-radius:12px;padding:4px 16px}.left-list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.left-list li:last-child{border:0}.left-list small{display:block}.left-list b{white-space:nowrap}.left-list .low b{color:#B3001B}
+/* order alerts, courier charges */
+#shop-form [name=gst]{text-transform:uppercase}#shop-form [name=gst]::placeholder{text-transform:none}
+.alerts{background:#fff;border-left:6px solid var(--pasupu);border-radius:4px 12px 12px 4px;padding:16px;display:grid;gap:12px}.alerts b{font-size:18px}.alerts p{color:var(--soft);font-size:14px;max-width:64ch}
+@media(min-width:900px){.alerts{grid-template-columns:1fr auto;align-items:center}}
+.order-sum span{display:block;font-size:14px;color:var(--soft)}
+.towns summary{padding:12px 0;font-weight:700;cursor:pointer}.towns ul{display:grid;gap:12px;margin-bottom:16px}.towns li{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--line)}.towns li label:nth-child(3){grid-column:1/3}.towns label{font-size:14px}.towns .icon-btn{margin:0;width:44px;color:#B3001B}
+@media(min-width:600px){.towns li{grid-template-columns:1fr 1fr 112px 44px}.towns li label:nth-child(3){grid-column:auto}}

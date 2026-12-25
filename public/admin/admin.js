@@ -50,7 +50,7 @@ async function start() {
   try {
     $("#who").textContent = (await api("GET", "/api/admin/me")).email;
     [cat, pending, book] = await Promise.all([api("GET", "/api/admin/catalog"), api("GET", "/api/admin/reviews").catch(() => []), api("GET", "/api/admin/orders").catch(() => book)]);
-    $("#login-view").hidden = true; $("#app-view").hidden = false; render(); fillShop();
+    $("#login-view").hidden = true; $("#app-view").hidden = false; render(); fillShop(); startAlerts();
     if (waiting().length) openTab($("#t-orders"));
   } catch { showLogin(); }
 }
@@ -86,8 +86,9 @@ function orderHtml(o) {
   const tag = o.status === "bought" ? '<span class="tag green">Purchased</span>' : o.status === "not" ? '<span class="tag red">Not purchased</span>' : late ? `<span class="tag red">${o.asked ? "Asked, no answer yet" : "1 hour is over, ask them"}</span>` : '<span class="tag">New</span>';
   return `<li class="sale${late ? " late" : ""}" data-order="${o.id}"><div class="order-top"><h3>Order ${esc(o.code)}</h3>${tag}${o.buyer ? `<span class="tag ${o.buyer === "yes" ? "green" : "red"}">Buyer says ${o.buyer === "yes" ? "bought" : "not bought"}</span>` : ""}<span class="time">${when(o.at)}</span></div>
     <ul class="order-lines">${o.lines.map(l => `<li><span><b>${bagsText(l.qty)}</b> ${esc(l.name)}</span><span>${l.price ? rupee(l.price * l.qty) : "Price not set"}</span></li>`).join("")}</ul>
-    <p class="order-sum"><b>${rupee(rs)}</b>${ask ? " and items to be priced" : ""}</p>
-    <address><b>${esc(o.name)}</b>, <a href="tel:+91${esc(o.phone)}">${nice(esc(o.phone))}</a><br>${esc(o.address).replace(/\n/g, "<br>")}, ${esc(o.pin)}</address>
+    <p class="order-sum"><b>${rupee(rs)}</b>${ask ? " and items to be priced" : ""}${o.ship ? `<span>Courier estimate shown: ${rupee(o.ship)} a bag to ${esc(o.town)}</span>` : ""}</p>
+    <address><b>${esc(o.name)}</b>, <a href="tel:+91${esc(o.phone)}">${nice(esc(o.phone))}</a><br>${o.how === "collect" ? "<b>Collects from the shop</b>" : `${esc(o.address).replace(/\n/g, "<br>")}, ${esc(o.pin)}`}</address>
+    <div class="acts print"><a class="btn btn-line sm" href="/admin/print?order=${o.id}" target="_blank">Print bill</a>${o.how === "collect" ? "" : `<a class="btn btn-line sm" href="/admin/print?order=${o.id}&amp;as=label" target="_blank">Print courier label</a>`}</div>
     <div class="acts">${open ? `<button class="btn btn-main sm" type="button" data-set="bought">Purchased</button><button class="btn btn-line sm" type="button" data-set="not">Not purchased</button><a class="btn ${late ? "btn-wa" : "btn-line"} sm" data-set="asked" href="https://wa.me/91${esc(o.phone)}?text=${encodeURIComponent(askText(o))}" target="_blank" rel="noopener">${icon("whatsapp-logo-fill")}Ask if they bought it</a>`
       : `<button class="btn btn-line sm" type="button" data-set="waiting">Change the answer</button><button class="btn btn-line sm danger" type="button" data-set="delete">Delete</button>`}</div></li>`;
 }
@@ -114,6 +115,43 @@ async function refresh() {
 }
 setInterval(refresh, 60000); document.addEventListener("visibilitychange", refresh);
 
+/* ---------- alerts on this phone when an order comes ---------- */
+let worker = null, sub = null, alertKey = "";
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const soon = (job, s) => Promise.race([job, new Promise((_, no) => setTimeout(no, s * 1000, new Error("slow")))]);
+const apple = /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function drawAlerts(on, title, text) {
+  $("#alerts").hidden = false; $("#alerts-title").textContent = title; $("#alerts-text").textContent = text;
+  for (const b of $$("[data-alert]")) b.hidden = on === null || (b.dataset.alert === "on") === on;
+}
+const alertsOff = () => drawAlerts(false, "Get an alert when an order comes", "This phone will ring like a WhatsApp message, even when this page is closed. Turn it on once on each phone.");
+const alertsOn = () => drawAlerts(true, "Order alerts are on for this phone", "You get an alert for every new order, even when this page is closed.");
+async function startAlerts() {
+  if (!book.on) return;
+  if (!("serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) return drawAlerts(null, "Get an alert when an order comes",
+    apple ? "On iPhone: open this page in Safari, press Share, choose Add to Home Screen, then open Sai orders from the Home Screen and turn alerts on there." : "This browser cannot give alerts. Open this page in Chrome.");
+  try {
+    alertKey = (await api("GET", "/api/admin/push")).key; await navigator.serviceWorker.register("/admin/sw.js", {scope: "/admin/"}); worker = await navigator.serviceWorker.ready; sub = await worker.pushManager.getSubscription();
+    sub && (await api("POST", "/api/admin/push", {endpoint: sub.endpoint, action: "check"})).on ? alertsOn() : alertsOff();
+  } catch { alertsOff(); }
+}
+$("#alerts").addEventListener("click", async e => {
+  const b = e.target.closest("[data-alert]"); if (!b) return; const does = b.dataset.alert; b.disabled = true;
+  try {
+    if (does === "on") {
+      if (await Notification.requestPermission() !== "granted") throw new Error("Alerts are blocked for this website. Allow notifications in the browser's site settings, then try again.");
+      const key = bytes(alertKey), old = sub && new Uint8Array(sub.options.applicationServerKey || []); if (sub && !(old.length === key.length && old.every((v, i) => v === key[i]))) { await sub.unsubscribe(); sub = null; }
+      toast("Turning alerts on. This can take a few seconds.");
+      try { sub ??= await soon(worker.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key}), 30); } catch (x) { throw new Error(x.message === "slow" ? "The alert service did not answer. Check the internet and try again." : "This browser could not turn alerts on. Use Chrome on Android, or the Home Screen app on iPhone."); }
+      await api("POST", "/api/admin/push", {endpoint: sub.endpoint, action: "on"}); alertsOn(); toast("Alerts are on. Press Send a test to see one.");
+    } else if (!sub) alertsOff();
+    else if (does === "test") { await api("POST", "/api/admin/push", {endpoint: sub.endpoint, action: "test"}); toast("Sent. The alert comes in a few seconds."); }
+    else { await api("POST", "/api/admin/push", {endpoint: sub.endpoint, action: "off"}); await sub.unsubscribe(); sub = null; alertsOff(); toast("Alerts are off for this phone."); }
+  } catch (x) { toast(x.message, true); }
+  b.disabled = false;
+});
+navigator.serviceWorker?.addEventListener("message", () => refresh()); // an alert came while this page is open
+
 /* ---------- items, prices and bags left ---------- */
 const num = v => { const s = String(v).replace(/[,\s₹]/g, ""); return s === "" ? null : Math.round(Number(s)); };
 // Same rule as the shop page: whole percent, rounded down
@@ -134,6 +172,7 @@ function renderItems() {
       <div class="prices"><label>Our price<input data-k="price" inputmode="numeric" maxlength="9" value="${v.price ?? ""}" class="${"price" in d ? "dirty" : ""}"></label><label>Online price<input data-k="online" inputmode="numeric" maxlength="9" value="${v.online ?? ""}" class="${"online" in d ? "dirty" : ""}"></label><label>Bags left<input data-k="bags" inputmode="numeric" maxlength="6" value="${v.bags ?? ""}" class="${"bags" in d ? "dirty" : ""}"></label><p class="gain${good ? "" : " warn"}">${esc(g)}</p><p class="held">${bagsLine(p)}</p></div>
       <div class="acts"><button class="btn btn-line sm" type="button" data-do="edit">Edit</button><button class="btn btn-line sm" type="button" data-do="stock">${p.stock ? "Mark out of stock" : "Back in stock"}</button><button class="btn btn-line sm danger" type="button" data-do="del">Delete</button>${mvBtns(i, cat.products.length)}</div></li>`;
   }).join("") || '<li class="empty">No items yet. Press "Add an item".</li>';
+  $("#sample-hint").hidden = !cat.shop.samplePrices;
   drawSaveBar();
 }
 function drawSaveBar() { const n = Object.keys(draft).length; $("#savebar").hidden = !n; $("#savebar-text").textContent = n === 1 ? "1 item changed" : `${n} items changed`; }
@@ -167,6 +206,7 @@ $("#items").addEventListener("click", e => {
   if (b.dataset.do === "del" && confirm(`Delete ${p.name}? This cannot be undone. To remove it for a while, press Edit and tick "Hide from the website".`)) { delete draft[id]; quick(c => { c.products.splice(at(c), 1); }, "Item deleted."); }
 });
 
+$("#sample-off").onclick = () => { if (Object.keys(draft).length) return toast("Save the prices you typed first.", true); if (confirm("Are all the prices, and the online prices beside them, real? Buyers will see them as today's prices.")) quick(c => { c.shop.samplePrices = false; }, "The sample line is off.").then(() => { S.samplePrices.checked = cat.shop.samplePrices; }); };
 const okBags = v => v === null || (Number.isInteger(v) && v >= 0 && v <= 100000);
 
 /* ---------- item editor ---------- */
@@ -264,7 +304,7 @@ $("#ad-turn").onclick = () => { const k = A.s / fill(); A.turn = (A.turn + 1) % 
 $("#ad-auto").onclick = async () => { try { const b = await compress(A.file || await (await fetch(photos[A.i])).blob(), "product"), im = await createImageBitmap(b); setStage(im, im.width, im.height); } catch (x) { $("#ad-error").textContent = x.message; } };
 let grab = null;
 stage.onpointerdown = e => { stage.setPointerCapture(e.pointerId); grab = [e.clientX, e.clientY]; };
-stage.onpointermove = e => { if (!grab) return; const k = CARD_W / stage.clientWidth; A.x += (e.clientX - grab[0]) * k; A.y += (e.clientY - grab[1]) * k; grab = [e.clientX, e.clientY]; drawStage(); };
+stage.onpointermove = e => { if (!grab) return; const k = CARD_W / stage.getBoundingClientRect().width; A.x += (e.clientX - grab[0]) * k; A.y += (e.clientY - grab[1]) * k; grab = [e.clientX, e.clientY]; drawStage(); };
 stage.onpointerup = stage.onpointercancel = () => { grab = null; };
 stage.onkeydown = e => { const m = {ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20]}[e.key]; if (m) { e.preventDefault(); A.x += m[0]; A.y += m[1]; drawStage(); } };
 $("#ad-cancel").onclick = () => ad.close();
@@ -278,21 +318,27 @@ $("#ad-save").onclick = async e => {
 const sf = $("#shop-form"), S = sf.elements, DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 $("#days").innerHTML = DAYS.map((d, i) => `<label class="check"><input type="checkbox" name="day" value="${i}">${d}</label>`).join("");
 const shopTelugu = [pair(S.address, S.addressTe, api), pair(S.notice, S.noticeTe, api)];
+const PLAIN = ["address", "addressTe", "mapUrl", "gst", "fssai", "legalName", "care", "upiName", "notice", "noticeTe"];
+const townRow = c => `<li><label>Town<input data-t="place" maxlength="40" value="${esc(c.place)}"></label><label>In Telugu<input data-t="placeTe" lang="te" maxlength="40" value="${esc(c.placeTe)}"></label><label>₹ for a bag<input data-t="rs" inputmode="numeric" maxlength="6" value="${esc(c.rs)}"></label><button class="icon-btn" type="button" data-t="remove" aria-label="Remove ${esc(c.place) || "this town"}">${icon("trash-bold")}</button></li>`;
+const townsNow = () => $$("#towns li").map(li => Object.fromEntries($$("input", li).map(i => [i.dataset.t, i.value.trim()]))).map(c => ({...c, rs: num(c.rs)})), countTowns = () => { $("#towns-n").textContent = $$("#towns li").length; };
+$("#add-town").onclick = () => { $("#towns").insertAdjacentHTML("beforeend", townRow({place: "", placeTe: "", rs: ""})); countTowns(); $("#towns li:last-child input").focus(); };
+$("#towns").addEventListener("click", e => { const b = e.target.closest("[data-t=remove]"); if (b) { b.closest("li").remove(); countTowns(); } });
+$("#towns").addEventListener("change", async e => { if (e.target.dataset.t !== "place") return; const te = $("[data-t=placeTe]", e.target.closest("li")); if (!te.value.trim()) te.value = await toTelugu(e.target.value, api); });
 const digits = v => v.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "");
 function fillWa(keep) { const list = [...new Set([S.phone1.value, S.phone2.value].map(digits).filter(d => d.length === 10))]; S.whatsapp.innerHTML = list.map(p => `<option value="${p}">${p.slice(0, 5)} ${p.slice(5)}</option>`).join(""); if (list.includes(keep)) S.whatsapp.value = keep; }
 function fillShop() {
   const s = cat.shop; S.phone1.value = s.phones[0] || ""; S.phone2.value = s.phones[1] || ""; fillWa(s.whatsapp);
   [S.o1.value, S.c1.value] = s.hours[0] || ["", ""]; [S.o2.value, S.c2.value] = s.hours[1] || ["", ""];
   $$("[name=day]", sf).forEach(c => { c.checked = s.closedDays.includes(+c.value); });
-  ["address", "addressTe", "mapUrl", "gst", "notice", "noticeTe"].forEach(k => { S[k].value = s[k] || ""; }); S.samplePrices.checked = s.samplePrices; shopTelugu.forEach(t => t.reset());
+  PLAIN.forEach(k => { S[k].value = s[k] || ""; }); S.samplePrices.checked = s.samplePrices; S.courierOn.checked = s.courierOn; $("#towns").innerHTML = (s.courier || []).map(townRow).join(""); countTowns(); shopTelugu.forEach(t => t.reset());
 }
 S.phone1.oninput = S.phone2.oninput = () => fillWa(S.whatsapp.value);
 sf.onsubmit = async e => {
   e.preventDefault(); const err = $("#shop-error"), b = $("[type=submit]", sf); err.textContent = ""; b.disabled = true;
   await Promise.all(shopTelugu.map(t => t.settle()));
   const hours = [[S.o1.value, S.c1.value], [S.o2.value, S.c2.value]].filter(h => h[0] || h[1]);
-  const shop = {phones: [S.phone1.value, S.phone2.value].map(v => v.trim()).filter(Boolean), whatsapp: S.whatsapp.value, hours, closedDays: $$("[name=day]:checked", sf).map(c => +c.value), samplePrices: S.samplePrices.checked};
-  ["address", "addressTe", "mapUrl", "gst", "notice", "noticeTe"].forEach(k => { shop[k] = S[k].value.trim(); });
+  const shop = {phones: [S.phone1.value, S.phone2.value].map(v => v.trim()).filter(Boolean), whatsapp: S.whatsapp.value, hours, closedDays: $$("[name=day]:checked", sf).map(c => +c.value), samplePrices: S.samplePrices.checked, courierOn: S.courierOn.checked, courier: townsNow()};
+  PLAIN.forEach(k => { shop[k] = S[k].value.trim(); });
   b.disabled = true; try { await commit(c => { Object.assign(c.shop, shop); }, "Shop details saved."); fillShop(); } catch (x) { err.textContent = x.message; } b.disabled = false;
 };
 

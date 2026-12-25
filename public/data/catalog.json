@@ -23,7 +23,104 @@
   "notice": "",
   "noticeTe": "",
   "samplePrices": true,
-  "pricesAt": ""
+  "pricesAt": "",
+  "fssai": "",
+  "legalName": "",
+  "care": "",
+  "upiName": "",
+  "courierOn": true,
+  "courier": [
+   {
+    "place": "Proddatur",
+    "placeTe": "ప్రొద్దుటూరు",
+    "rs": 75
+   },
+   {
+    "place": "Rayachoty",
+    "placeTe": "రాయచోటి",
+    "rs": 75
+   },
+   {
+    "place": "Rajampet",
+    "placeTe": "రాజంపేట",
+    "rs": 75
+   },
+   {
+    "place": "Nandyal",
+    "placeTe": "నంద్యాల",
+    "rs": 80
+   },
+   {
+    "place": "Tirupati",
+    "placeTe": "తిరుపతి",
+    "rs": 80
+   },
+   {
+    "place": "Madanapalle",
+    "placeTe": "మదనపల్లె",
+    "rs": 80
+   },
+   {
+    "place": "Anantapur",
+    "placeTe": "అనంతపురం",
+    "rs": 80
+   },
+   {
+    "place": "Chittoor",
+    "placeTe": "చిత్తూరు",
+    "rs": 80
+   },
+   {
+    "place": "Nellore",
+    "placeTe": "నెల్లూరు",
+    "rs": 80
+   },
+   {
+    "place": "Kurnool",
+    "placeTe": "కర్నూలు",
+    "rs": 110
+   },
+   {
+    "place": "Ongole",
+    "placeTe": "ఒంగోలు",
+    "rs": 110
+   },
+   {
+    "place": "Bengaluru",
+    "placeTe": "బెంగళూరు",
+    "rs": 110
+   },
+   {
+    "place": "Chennai",
+    "placeTe": "చెన్నై",
+    "rs": 110
+   },
+   {
+    "place": "Guntur",
+    "placeTe": "గుంటూరు",
+    "rs": 135
+   },
+   {
+    "place": "Vijayawada",
+    "placeTe": "విజయవాడ",
+    "rs": 135
+   },
+   {
+    "place": "Hyderabad",
+    "placeTe": "హైదరాబాద్",
+    "rs": 155
+   },
+   {
+    "place": "Rajahmundry",
+    "placeTe": "రాజమండ్రి",
+    "rs": 155
+   },
+   {
+    "place": "Visakhapatnam",
+    "placeTe": "విశాఖపట్నం",
+    "rs": 205
+   }
+  ]
  },
  "products": [
   {

@@ -7,8 +7,12 @@
 <meta name="theme-color" content="#F6B817">
 <title>Owner page | Sai Traders</title>
 <link rel="icon" href="/assets/brand/favicon.png" type="image/png">
+<link rel="manifest" href="/admin/app.webmanifest">
+<link rel="apple-touch-icon" href="/assets/brand/icon-512.png">
+<meta name="apple-mobile-web-app-title" content="Sai orders">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/admin/admin.css">
+<script src="/js/fit.js"></script>
 <script type="module" src="/admin/admin.js"></script>
 </head>
 <body>
@@ -42,7 +46,8 @@
 
   <main class="panel">
     <section role="tabpanel" id="p-orders" aria-labelledby="t-orders" hidden>
-      <div class="head"><div><h1 class="t-h3">Orders</h1><p>When the money has come, press Purchased and the bags leave your count. If they did not buy, press Not purchased and the bags come back.</p></div></div>
+      <div class="head"><div><h1 class="t-h3">Orders</h1><p>When the money has come, press Purchased and the bags leave your count. If they did not buy, press Not purchased and the bags come back.</p></div><a class="btn btn-line" id="export" href="/api/admin/export" download>Download for Excel</a></div>
+      <div class="alerts" id="alerts" hidden><div><b id="alerts-title"></b><p id="alerts-text"></p></div><div class="acts"><button class="btn btn-main sm" type="button" data-alert="on">Turn on alerts</button><button class="btn btn-line sm" type="button" data-alert="test">Send a test</button><button class="btn btn-line sm" type="button" data-alert="off">Turn off</button></div></div>
       <p class="linkbox" id="orders-off" hidden>Orders are not being saved yet, because the orders database is not set up. They still reach you on WhatsApp.</p>
       <div class="desk"><div class="desk-main"><h2 class="t-h3">Waiting for your answer</h2><ul class="rows" id="orders-waiting"></ul>
         <h2 class="t-h3">Finished</h2><ul class="rows" id="orders-done"></ul></div>
@@ -51,6 +56,7 @@
 
     <section role="tabpanel" id="p-items" aria-labelledby="t-items">
       <div class="head"><div><h1 class="t-h3">Items and prices</h1><p>Type today's prices and how many bags are in the shop, then press Save. Leave the bags box empty if you do not want to count them.</p></div><button class="btn btn-main" type="button" id="add-item"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#plus-bold"/></svg>Add an item</button></div>
+      <div class="alerts" id="sample-hint" hidden><div><b>Sample prices are on</b><p>Buyers see the line "These are sample prices", and the online price and the saving stay hidden. After you type your real prices, turn it off.</p></div><div class="acts"><button class="btn btn-main sm" type="button" id="sample-off">These are my real prices</button></div></div>
       <ul class="rows" id="items"></ul>
       <div class="savebar" id="savebar" hidden><b id="savebar-text"></b><button class="btn btn-line sm" type="button" id="undo-prices">Undo</button><button class="btn btn-main sm" type="button" id="save-prices">Save</button></div>
     </section>
@@ -67,8 +73,19 @@
         <fieldset><legend>Address</legend>
           <label>Address in English<textarea name="address" rows="2" maxlength="300"></textarea></label><label>Address in Telugu<textarea name="addressTe" rows="2" maxlength="300" lang="te"></textarea></label>
           <label>Google Maps link<input name="mapUrl" type="url" placeholder="https://maps.app.goo.gl/"><small>In Google Maps open your shop, press Share, copy the link and paste it here.</small></label></fieldset>
-        <fieldset><legend>Notices and GST</legend>
-          <label>GST number<input name="gst" maxlength="20" autocapitalize="characters"><small>Leave it empty until you have one. It then shows at the bottom of the website.</small></label>
+        <fieldset><legend>GST, food licence and legal name</legend>
+          <small>Buyers see each of these as soon as you fill it in and save: in the cart, under Visit the shop, at the bottom of every page and on the bill. An empty box is not shown.</small>
+          <label>GST number<input name="gst" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="15 letters and digits"></label>
+          <label>FSSAI number (food licence)<input name="fssai" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="14 digits"><small>This is not the GST number. It is on the food licence certificate.</small></label>
+          <label>Legal name<input name="legalName" maxlength="80"><small>The name on the GST or FSSAI certificate.</small></label>
+          <label>Who looks after complaints<input name="care" maxlength="60"><small>A person's name. It shows on the Contact and complaints part of the website.</small></label></fieldset>
+        <fieldset><legend>Payment</legend>
+          <label>Name that shows in the buyer's UPI app<input name="upiName" maxlength="60"><small>Send ₹1 to your own UPI from another phone and copy the name exactly. Buyers then know they are paying the right person.</small></label></fieldset>
+        <fieldset><legend>Courier cost</legend>
+          <label class="check"><input type="checkbox" name="courierOn">Show buyers about how much the courier costs</label>
+          <small>The buyer chooses a town and sees this charge for each bag, marked as an estimate. The charges here are the APSRTC bus parcel rates for a 26 kg bag, before GST and insurance. Change them to what you really charge.</small>
+          <details class="towns"><summary>Towns and charges (<span id="towns-n">0</span>)</summary><ul id="towns"></ul><button class="btn btn-line sm" type="button" id="add-town">Add a town</button></details></fieldset>
+        <fieldset><legend>Notices</legend>
           <label>Notice in English<input name="notice" maxlength="200" placeholder="Shop closed on 14 January for Sankranti"></label><label>Notice in Telugu<input name="noticeTe" maxlength="200" lang="te"></label>
           <label class="check"><input type="checkbox" name="samplePrices">Show the line "These are sample prices"</label><small>Untick this once you have entered your real prices.</small></fieldset>
         <p class="error" id="shop-error" role="alert"></p><button class="btn btn-main" type="submit">Save shop details</button>
