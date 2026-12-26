@@ -68,7 +68,8 @@ function applyShop() {
   put("map", a => { a.href = shop.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Mandi Bazaar, Old Market, Kadapa, Andhra Pradesh 516001"); });
   put("hours", el => { el.innerHTML = shop.hours.map(h => `<span>${t(`${clock(h[0])} to ${clock(h[1])}`, `${clock(h[0])} నుండి ${clock(h[1])} వరకు`)}</span>`).join("") + (shop.closedDays.length ? `<span>${t("Closed on ", "సెలవు: ")}${shop.closedDays.map(d => t(...DAYS[d])).join(", ")}</span>` : `<span>${t("Open every day", "ప్రతి రోజూ తెరిచి ఉంటుంది")}</span>`); });
   put("open", el => { el.textContent = openText(); el.classList.toggle("is-open", openState().open); });
-  const papers = [shop.legalName && [t("Registered name", "నమోదైన పేరు"), shop.legalName], shop.gst && [t("GST number", "GST నంబర్"), shop.gst], shop.fssai && [t("FSSAI licence", "FSSAI లైసెన్స్"), shop.fssai]].filter(Boolean);
+  // an FSSAI number that starts with 2 is a registration, 1 is a licence
+  const papers = [shop.legalName && [t("Registered name", "నమోదైన పేరు"), shop.legalName], shop.gst && [t("GST number", "GST నంబర్"), shop.gst], shop.fssai && [shop.fssai[0] === "2" ? t("FSSAI registration", "FSSAI రిజిస్ట్రేషన్") : t("FSSAI licence", "FSSAI లైసెన్స్"), shop.fssai]].filter(Boolean);
   put("papers", el => { el.hidden = !papers.length; }); // nothing is shown until the owner has filled a number in
   put("gst", el => { el.hidden = !papers.length; el.innerHTML = papers.map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join(""); });
   put("gst-check", a => { a.hidden = !shop.gst; });
