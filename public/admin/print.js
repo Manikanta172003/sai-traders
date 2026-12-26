@@ -5,14 +5,31 @@ const ask = new URLSearchParams(location.search), id = Number(ask.get("order")),
 const get = async u => { const r = await fetch(u, {credentials: "same-origin"}); if (r.status === 401) throw new Error("Log in on the owner page first, then open this again."); if (!r.ok) throw new Error("The order could not be opened. Check your internet and try again."); return r.json(); };
 const box = (name, text, value, small = "") => `<label>${text}<input name="${name}" inputmode="numeric" maxlength="7" value="${esc(value)}">${small && `<small>${small}</small>`}</label>`;
 
-let o, shop, items;
+let o, shop, items, note = ""; // note: the receipt as a WhatsApp message
 const keep = `bill-${id}`, saved = (() => { try { return JSON.parse(localStorage.getItem(keep)) || {}; } catch { return {}; } })(); // what was typed for this bill, on this device
 const from = () => `<b>${esc(shop.legalName || "Sai Traders")}</b>${shop.legalName && shop.legalName.toLowerCase() !== "sai traders" ? "<br>Sai Traders" : ""}<br>${esc(shop.address)}<br>Phone ${shop.phones.map(nice).join(", ")}`;
 
+// The receipt the buyer gets on WhatsApp: one set of amounts, the words in English and Telugu
+function receipt(rows, date, {ship, all, paid}) {
+  const plain = v => String(v ?? "").replace(/[*_~`\s]+/g, " ").trim(), day = date.toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata"}), left = all - paid;
+  return [`*Sai Traders, Kadapa*\n*సాయి ట్రేడర్స్, కడప*`,
+    `*Receipt / రసీదు*\nOrder / ఆర్డర్: ${o.code}\nBill / బిల్లు: ${o.id}\nDate / తేదీ: ${day}\nName / పేరు: ${plain(o.name)}`,
+    rows.map(r => `${plain(r.name)}${items[r.item]?.nameTe ? ` / ${plain(items[r.item].nameTe)}` : ""}\n${r.qty} × ${rupee(r.each)} = ${rupee(r.each * r.qty)} (${kgs(r.kg * r.qty)} kg)`).join("\n\n"),
+    [ship ? `Courier / కొరియర్: ${rupee(ship)}` : "", `*Total / మొత్తం: ${rupee(all)}*`, `*Received by UPI / UPI ద్వారా అందింది: ${rupee(paid)}*`, left ? `*Still to pay / ఇంకా కట్టాల్సింది: ${rupee(left)}*` : "Paid in full / పూర్తిగా చెల్లించారు"].filter(Boolean).join("\n"),
+    "If a bag is torn or the rice is poor, send clear photos here straight away and we replace it. Photograph the bag before you open it.",
+    "బస్తా చిరిగి వచ్చినా, బియ్యం బాగోలేకపోయినా వెంటనే స్పష్టమైన ఫోటోలు ఇక్కడ పంపండి, మార్చి ఇస్తాము. బస్తా తెరవక ముందే ఫోటో తీయండి.",
+    [shop.legalName && plain(shop.legalName), shop.gst && `GSTIN ${shop.gst}`, shop.fssai && `FSSAI ${shop.fssai}`].filter(Boolean).join("\n"),
+    "Thank you / ధన్యవాదాలు"].filter(Boolean).join("\n\n");
+}
+
 function drawBill() {
   const v = k => num(form.elements[k].value), bad = [...form.elements].some(e => Number.isNaN(num(e.value))), none = o.lines.find((l, i) => !v(`p${i}`)), date = new Date(o.done && o.status === "bought" ? o.done : Date.now());
-  $("#say").textContent = bad ? "Use digits only in the boxes." : none ? `Type the price of ${none.name} first.` : "Check the amounts, then press Print. To send it on WhatsApp, choose Save as PDF as the printer."; $("#print").disabled = bad || !!none; if (bad) return;
+  $("#say").textContent = bad ? "Use digits only in the boxes." : none ? `Type the price of ${none.name} first.` : "Check the amounts, then send the receipt or press Print. For a PDF, choose Save as PDF as the printer."; $("#print").disabled = $("#send").disabled = bad || !!none; $("#full").hidden = $("#send-note").hidden = bad || !!none; if (bad) return;
   const rows = o.lines.map((l, i) => ({...l, each: v(`p${i}`)})), bags = rows.reduce((a, r) => a + r.qty, 0), goods = rows.reduce((a, r) => a + r.qty * r.each, 0), ship = v("ship"), all = goods + ship, paid = Math.min(v("paid"), all);
+  $("#full").textContent = `They paid the full ${rupee(all)}`; $("#full").value = all; $("#full").hidden ||= paid === all;
+  $("#send").disabled ||= !paid; // a receipt is for money that has come
+  $("#send-note").textContent = !paid ? "To send the receipt, first type the money received." : `The receipt says ${rupee(paid)} received, ${paid === all ? "paid in full" : `${rupee(all - paid)} still to pay`}.${o.how !== "collect" && !ship ? " The courier charge is empty." : ""}${shop.samplePrices ? " The shop still has sample prices, so check the price of each bag." : ""} WhatsApp opens with it written, and you press send there.`;
+  note = receipt(rows, date, {ship, all, paid});
   $("#paper").innerHTML = `<article class="sheet-a4"><header class="b-head"><div class="b-shop"><div><img src="/assets/brand/board-en.svg" alt="Sai Traders" width="200" height="56"><p>${shop.legalName ? esc(shop.legalName) + "<br>" : ""}${esc(shop.address)}<br>Phone ${shop.phones.map(nice).join(", ")}${shop.gst ? `<br>GSTIN ${esc(shop.gst)}` : ""}${shop.fssai ? `<br>FSSAI ${shop.fssai[0] === "2" ? "registration" : "licence"} ${esc(shop.fssai)}` : ""}</p></div></div>
     <div><p class="b-title">Bill</p><dl><div><dt>Bill number</dt><dd>${o.id}</dd></div><div><dt>Order number</dt><dd>${esc(o.code)}</dd></div><div><dt>Date</dt><dd>${date.toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata"})}</dd></div></dl></div></header>
     <div class="b-to"><span>Bill to</span><b>${esc(o.name)}</b>, ${nice(esc(o.phone))}<br>${o.how === "collect" ? "Collected from the shop" : `${esc(o.address).replace(/\s*\n\s*/g, ", ")}, ${esc(o.pin)}`}</div>
@@ -30,12 +47,13 @@ try {
   const [book, cat] = await Promise.all([get("/api/admin/orders"), get("/api/admin/catalog")]);
   o = book.orders.find(x => x.id === id); shop = cat.shop; items = Object.fromEntries(cat.products.map(p => [p.id, p]));
   if (!o || (label && o.how === "collect")) throw new Error("That order is no longer in the list.");
-  document.title = `${label ? "Label" : "Bill"} ${o.code} Sai Traders`; $("#title").textContent = `${label ? "Courier label" : "Bill"} for order ${o.code}`;
+  document.title = `${label ? "Label" : "Bill"} ${o.code} Sai Traders`; $("#title").textContent = `${label ? "Courier label" : "Receipt and bill"} for order ${o.code}`;
   form.innerHTML = label ? `<div class="two">${box("count", "Number of labels", o.lines.reduce((a, l) => a + l.qty, 0))}</div>`
-    : `<div class="two">${o.lines.map((l, i) => box(`p${i}`, `Price of a bag, ${esc(l.name)} (₹)`, saved[`p${i}`] ?? l.price ?? 0)).join("")}${o.how === "collect" ? '<input type="hidden" name="ship" value="0">' : box("ship", "Courier charge (₹)", saved.ship ?? 0, o.ship ? `The buyer saw about ${rupee(o.ship)} a bag to ${esc(o.town)}.` : "")}${box("paid", "Money received (₹)", saved.paid ?? 0)}</div>${shop.gst ? "<small>Ask your accountant to check this bill once before you use it for GST.</small>" : "<small>Your GST and FSSAI numbers are printed here once you save them in Shop details.</small>"}`;
-  form.hidden = $("#print").hidden = false; const draw = label ? drawLabels : drawBill; draw();
+    : `<div class="two">${o.lines.map((l, i) => box(`p${i}`, `Price of a bag, ${esc(l.name)} (₹)`, saved[`p${i}`] ?? l.price ?? 0)).join("")}${o.how === "collect" ? '<input type="hidden" name="ship" value="0">' : box("ship", "Courier charge (₹)", saved.ship ?? 0, o.ship ? `The buyer saw about ${rupee(o.ship)} a bag to ${esc(o.town)}.` : "")}${box("paid", "Money received (₹)", saved.paid ?? 0)}</div><div class="acts"><button class="btn btn-line sm" type="button" id="full"></button></div>${shop.gst ? "<small>Ask your accountant to check this bill once before you use it for GST.</small>" : "<small>Your GST and FSSAI numbers are printed here once you save them in Shop details.</small>"}`;
+  form.hidden = $("#print").hidden = false; $("#send").hidden = $("#send-note").hidden = label; if (label) $("#print").className = "btn btn-main"; const draw = label ? drawLabels : drawBill; draw();
   const other = $("#other"); if (o.how !== "collect") { other.hidden = false; other.href = `/admin/print?order=${id}${label ? "" : "&as=label"}`; other.textContent = label ? "Open the bill" : "Open the courier label"; }
   form.oninput = () => { if (!label) try { localStorage.setItem(keep, JSON.stringify(Object.fromEntries(new FormData(form)))); } catch { /* private mode */ } draw(); };
-  form.onsubmit = e => { e.preventDefault(); $("#print").click(); };
+  form.onsubmit = e => { e.preventDefault(); if (label) $("#print").click(); else document.activeElement?.blur(); }; // on the bill, the Go key only closes the keyboard
+  if (!label) { $("#full").onclick = e => { form.elements.paid.value = e.currentTarget.value; form.oninput(); }; $("#send").onclick = () => window.open(`https://wa.me/91${o.phone}?text=${encodeURIComponent(note)}`, "_blank", "noopener"); }
   $("#print").onclick = () => window.print();
 } catch (x) { $("#say").textContent = x.message; }

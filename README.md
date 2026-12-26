@@ -35,7 +35,7 @@ In **Orders**, press **Turn on alerts** once on each phone. The phone then shows
 
 ### Bill, courier label, Excel
 
-Each order has **Print bill** and **Print courier label** (one label for each bag, two on a page). Choose "Save as PDF" as the printer to send a bill on WhatsApp. **Download for Excel** saves every order as a file. Do this once a week: it is also your backup.
+Each order has **Receipt and bill** and **Print courier label** (one label for each bag, two on a page). In **Receipt and bill**, type the courier charge and the money received, then press **Send receipt on WhatsApp**: the buyer's chat opens with the receipt written in English and Telugu, and you press send. It stays off until money received is typed. For a PDF, press **Print** and choose "Save as PDF" as the printer. **Download for Excel** saves every order as a file. Do this once a week: it is also your backup.
 
 ## GST, FSSAI, legal name and UPI name
 
