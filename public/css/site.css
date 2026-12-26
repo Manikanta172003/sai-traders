@@ -188,9 +188,9 @@ video{opacity:0;transition:opacity .8s}video.on,.videos video{opacity:1}
 .open-now{display:inline-block;margin-top:12px;font-size:18px;font-weight:700;line-height:1.5}.open-now::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--soft);margin-right:8px}.open-now.is-open{color:var(--leaf)}.open-now.is-open::before{background:var(--leaf)}
 .visit dl{display:grid;gap:24px}.visit dt{font-size:14px;color:var(--soft)}.visit dd{font-size:20px;line-height:1.5;font-weight:600}.stack>*,.visit dd .link{display:block}.visit dd .link{font-size:16px;margin-top:8px}.stack a{text-decoration:none;padding:4px 0}.stack a:hover{text-decoration:underline}
 .ph{display:flex!important;flex-wrap:wrap;align-items:center;gap:0 16px}.ph a{padding:8px 0;text-decoration:none;white-space:nowrap}.ph .wa{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--leaf)}
-@media(min-width:600px){.visit dl{grid-template-columns:1fr 1fr;gap:32px}}
+@media(min-width:600px){.visit dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}} /* two even columns: a long address or registered name must never squeeze its neighbour */
 @media(min-width:900px){.visit{grid-template-columns:4fr 7fr;gap:80px;padding-bottom:96px}}
-@media(min-width:1200px){.visit{gap:48px}.visit dl{grid-template-columns:max-content minmax(0,1fr) max-content;gap:48px}}
+@media(min-width:1200px){.visit dl{gap:40px 48px}}
 
 /* footer */
 .foot{position:relative;margin-top:16px;background:var(--deep);color:#EAD9DD}.foot::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M0 16H24L12 0Z' fill='%233A0A1A'/%3E%3C/svg%3E")}.foot-in{display:grid;gap:24px;padding-block:64px 48px}.foot .t-small{color:#CDB2B9}.foot p>[data-shop]{display:block}
