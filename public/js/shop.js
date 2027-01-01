@@ -72,7 +72,7 @@ function drawItem() {
     <div class="item-body"><h2 class="t-h2" id="item-name">${esc(nm(p))}</h2>${sub(p) ? `<p class="alt-name" lang="${isTe() ? "en" : "te"}">${esc(sub(p))}</p>` : ""}
     ${desc ? `<p class="t-body">${esc(desc)}</p>` : ""}${priceHtml(p)}
     <dl class="facts-list">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-    ${drawn(p.photos[shot]) ? `<p class="t-small">${t("Drawing of a typical bag. The real design can be different.", "ఇది మామూలు బస్తా బొమ్మ. అసలు డిజైన్ వేరుగా ఉండవచ్చు.")}</p>` : ""}
+    <p class="bag-note">${drawn(p.photos[shot]) ? t("This picture is a drawing. ", "ఇది బొమ్మ మాత్రమే. ") : ""}${t("Your bag can have another brand name or design. The rice is the one you order.", "మీకు వచ్చే బస్తా మీద బ్రాండ్ పేరు, డిజైన్ వేరుగా ఉండవచ్చు. బియ్యం మాత్రం మీరు ఆర్డర్ చేసినదే.")}</p>
     ${few(p)}<div class="buy" data-buy="${p.id}">${buyHtml(p)}</div></div>`;
 }
 const show = d => { if (!d.open) { d.showModal(); document.documentElement.classList.add("locked"); } };
@@ -130,6 +130,7 @@ function drawCart() {
       <div><dt>${t("Courier", "కొరియర్")}</dt><dd>${collect ? t("None, you collect it", "లేదు, మీరే తీసుకుంటారు") : est ? t(`About ${rupee(est.rs)} to ${est.name}`, `${est.name}: సుమారు ${rupee(est.rs)}`) : t("Extra, told on WhatsApp", "వేరు, వాట్సాప్‌లో చెప్తాము")}</dd></div>
       <div class="big"><dt>${t("Price of bags", "బస్తాల ధర")}</dt><dd>${money || t("On WhatsApp", "వాట్సాప్‌లో")}${money && T.ask ? ` + ${t("items to be priced", "ధర చెప్పాల్సినవి")}` : ""}</dd></div>
       ${est && money && !T.ask ? `<div><dt>${t("With courier", "కొరియర్‌తో కలిపి")}</dt><dd>${t(`About ${rupee(T.rs + est.rs)}`, `సుమారు ${rupee(T.rs + est.rs)}`)}</dd></div>` : ""}</dl>
+    <p class="bag-note">${t("The brand or design on the bag can change. The rice is the one you order.", "బస్తా మీద బ్రాండ్, డిజైన్ మారవచ్చు. బియ్యం మాత్రం మీరు ఆర్డర్ చేసినదే.")}</p>
     ${T.bags >= BULK ? `<p class="notice">${t("For bulk orders we take an advance and arrange delivery with you on WhatsApp.", "ఎక్కువ బస్తాలకు అడ్వాన్స్ తీసుకుని, డెలివరీ గురించి వాట్సాప్‌లో మాట్లాడతాము.")}</p>` : ""}`;
 }
 
